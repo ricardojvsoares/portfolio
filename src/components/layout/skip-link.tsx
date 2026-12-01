@@ -14,14 +14,15 @@ export async function SkipLink() {
   );
 }
 
-export function BrandLink({ name }: { name: string }) {
+export function BrandLink({ name, label }: { name: string; label: string }) {
   return (
     <Link
       href="/"
       translate="no"
-      className="font-display text-lg font-semibold tracking-tight text-foreground transition-colors duration-200 hover:text-primary"
+      aria-label={label}
+      className="group/brand inline-flex min-h-11 items-center gap-2.5 font-display text-base font-semibold tracking-tight text-foreground transition-colors duration-200 hover:text-primary sm:text-lg"
     >
-      {name}
+      <span className="hidden min-[360px]:inline">{name}</span>
     </Link>
   );
 }

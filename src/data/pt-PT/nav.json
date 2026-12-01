@@ -1,5 +1,6 @@
 [
-  { "label": "Trabalho", "href": "/projects" },
+  { "label": "Início", "href": "/" },
+  { "label": "Projetos", "href": "/projects" },
   { "label": "Sobre", "href": "/about" },
   { "label": "Contacto", "href": "/contact" }
 ]

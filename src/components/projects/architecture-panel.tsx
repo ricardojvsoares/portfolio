@@ -1,65 +1,43 @@
-"use client";
-
 import { useTranslations } from "next-intl";
-import { useId, useState } from "react";
 
 import type { ArchitectureLayer } from "@/lib/content";
 
 export function ArchitecturePanel({ layers }: { layers: ArchitectureLayer[] }) {
   const t = useTranslations("Work");
-  const panelId = useId();
-  const [open, setOpen] = useState(false);
 
   if (layers.length === 0) return null;
 
   return (
-    <div className="mt-10 border-t border-border pt-8">
-      <button
-        type="button"
-        className="flex w-full items-center justify-between gap-3 rounded-md text-left transition-colors duration-200 hover:text-phosphor"
-        aria-expanded={open}
-        aria-controls={panelId}
-        onClick={() => setOpen((value) => !value)}
+    <section aria-labelledby="architecture" className="mt-16 border-t border-border pt-12">
+      <h2
+        id="architecture"
+        className="font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl"
       >
-        <span className="font-display text-xl font-semibold tracking-tight">
-          {t("architecture")}
-        </span>
-        <span className="font-mono text-sm text-foreground" aria-hidden="true">
-          {open ? "−" : "+"}
-        </span>
-      </button>
-
-      <div id={panelId} hidden={!open} className="mt-5">
-        <ol className="space-y-3">
-          {layers.map((layer, index) => (
-            <li
-              key={`${layer.label}-${index}`}
-              className="grid gap-1 border-l-2 border-phosphor/40 pl-4 sm:grid-cols-[10rem_1fr] sm:gap-4"
+        {t("architecture")}
+      </h2>
+      <ol className="relative mt-8 space-y-3 before:absolute before:top-4 before:bottom-4 before:left-[1.1rem] before:w-px before:bg-phosphor/30 before:content-['']">
+        {layers.map((layer, index) => (
+          <li
+            key={layer.label}
+            className="relative grid grid-cols-[2.25rem_minmax(0,1fr)] gap-3 sm:gap-4"
+          >
+            <span
+              aria-hidden="true"
+              className="relative z-10 grid size-9 place-items-center rounded-md border border-phosphor/40 bg-background font-mono text-xs text-phosphor"
             >
-              <span className="font-mono text-xs text-phosphor sm:text-sm">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <div className="rounded-lg border border-border bg-card/70 px-4 py-3 backdrop-blur-sm sm:grid sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-4">
+              <p translate="no" className="font-mono text-sm text-phosphor">
                 {layer.label}
-              </span>
-              <span className="text-sm text-foreground">{layer.detail}</span>
-            </li>
-          ))}
-        </ol>
-        <div
-          className="mt-6 overflow-x-auto rounded-md border border-border bg-card/50 p-4 font-mono text-xs text-foreground"
-          aria-hidden="true"
-        >
-          <pre className="whitespace-pre">{renderAscii(layers)}</pre>
-        </div>
-      </div>
-    </div>
+              </p>
+              <p className="mt-1 text-sm leading-relaxed text-foreground/90 sm:mt-0">
+                {layer.detail}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
   );
-}
-
-function renderAscii(layers: ArchitectureLayer[]) {
-  return layers
-    .map((layer, index) => {
-      const line = `[${layer.label}]`;
-      if (index === layers.length - 1) return line;
-      return `${line}\n    |\n    v`;
-    })
-    .join("\n");
 }

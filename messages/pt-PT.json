@@ -1,73 +1,100 @@
 {
   "Meta": {
-    "aboutDescription": "Percurso, foco e forma de trabalhar.",
-    "contactDescription": "Entre em contacto sobre um projeto ou uma oportunidade.",
-    "workDescription": "Projetos e experiências selecionados.",
-    "projectFallback": "Projeto"
+    "aboutDescription": "Experiência, competências e forma de trabalhar de um programador full-stack com foco em backend.",
+    "contactDescription": "Entre em contacto sobre uma oportunidade, um projeto ou uma dúvida.",
+    "workDescription": "Projetos open source selecionados: backends .NET, APIs e aplicações Next.js.",
+    "projectFallback": "Projeto",
+    "notFound": "Página não encontrada"
   },
   "Nav": {
     "groups": {
       "explore": "Explorar",
       "work": "Trabalho",
-      "connect": "Conectar"
+      "connect": "Contactos"
     },
-    "primary": "Principal",
-    "skip": "Ir para o conteúdo",
+    "primary": "Navegação principal",
+    "skip": "Saltar para o conteúdo",
     "openMenu": "Abrir menu",
-    "closeMenu": "Fechar menu"
+    "closeMenu": "Fechar menu",
+    "home": "Ricardo Soares, página inicial"
   },
   "Hero": {
+    "eyebrow": "Disponível para novas oportunidades",
     "viewWork": "Ver projetos",
-    "contact": "Contacto"
+    "contact": "Entrar em contacto",
+    "panelTitle": "perfil",
+    "role": "função",
+    "location": "local",
+    "stack": "stack",
+    "code": "código"
   },
   "Home": {
-    "selectedWork": "Projetos selecionados",
+    "selectedWork": "Projetos em destaque",
+    "selectedWorkIntro": "Trabalho open source que uso como base para aplicações reais.",
     "allProjects": "Todos os projetos",
-    "about": "Sobre",
-    "readMore": "Ler mais"
+    "about": "Sobre mim",
+    "readMore": "Saber mais"
   },
   "About": {
-    "title": "Sobre",
-    "replaceHint": "Substitui este texto em <path></path>.",
-    "contact": "Contacto",
-    "resume": "Currículo"
+    "title": "Sobre mim",
+    "experience": "Experiência",
+    "skills": "Competências",
+    "education": "Formação académica",
+    "contact": "Entrar em contacto",
+    "resume": "Descarregar CV (PDF)"
   },
   "Contact": {
     "title": "Contacto",
-    "intro": "Entre em contacto sobre uma oportunidade, colaboração ou dúvida.",
+    "intro": "Tem uma oportunidade, um projeto ou uma dúvida? Envie uma mensagem e responderei com a maior brevidade possível.",
     "name": "Nome",
     "email": "Email",
     "message": "Mensagem",
-    "namePlaceholder": "Ricardo Soares…",
-    "emailPlaceholder": "geral.ricardosoares@gmail.com…",
-    "messagePlaceholder": "Sobre o que devemos falar…",
+    "namePlaceholder": "O seu nome",
+    "emailPlaceholder": "nome@exemplo.pt",
+    "messagePlaceholder": "Em que posso ajudar?",
     "send": "Enviar mensagem",
-    "orEmail": "Ou envie um email diretamente",
-    "sent": "A abrir o cliente de email…"
+    "sending": "A enviar…",
+    "success": "Obrigado! A sua mensagem foi enviada. Entrarei em contacto em breve.",
+    "orEmail": "Prefere email? Escreva-me diretamente",
+    "direct": "Ou contacte-me através de",
+    "errors": {
+      "nameRequired": "Indique o seu nome.",
+      "nameTooLong": "O nome não pode ter mais de 100 caracteres.",
+      "emailInvalid": "Indique um endereço de email válido.",
+      "messageTooShort": "A mensagem tem de ter pelo menos 10 caracteres.",
+      "messageTooLong": "A mensagem não pode ter mais de 5000 caracteres.",
+      "invalid": "Corrija os campos assinalados.",
+      "failed": "Não foi possível enviar a mensagem. Tente novamente dentro de momentos ou envie um email diretamente.",
+      "unavailable": "O formulário de contacto está temporariamente indisponível. Envie um email diretamente."
+    }
   },
   "Work": {
     "title": "Projetos",
-    "intro": "Projetos e experiências. Substitui as entradas de exemplo em <path></path>.",
-    "empty": "Ainda não existem projetos. Adiciona entradas em <path></path>.",
+    "intro": "Projetos open source selecionados. Cada um é uma base que uso para iniciar aplicações reais, construída com o mesmo cuidado que o código de produção.",
     "live": "Site online",
-    "repo": "Repositório",
+    "repo": "Ver no GitHub",
     "back": "Todos os projetos",
-    "architecture": "Como foi construído"
+    "details": "Ver projeto",
+    "highlights": "Destaques",
+    "overview": "Visão geral",
+    "architecture": "Como está construído",
+    "stack": "Stack",
+    "opensInNewTab": "(abre num novo separador)"
   },
   "NotFound": {
     "title": "Página não encontrada",
-    "body": "Esse caminho não existe. Volta ao início ou consulta a lista de projetos.",
-    "home": "Início",
+    "body": "Esta página não existe ou foi movida. Volte à página inicial ou consulte os projetos.",
+    "home": "Página inicial",
     "work": "Projetos"
+  },
+  "Footer": {
+    "built": "Desenhado e desenvolvido com Next.js.",
+    "source": "Código-fonte"
   },
   "Theme": {
     "label": "Tema de cores",
-    "light": "Claro",
-    "dark": "Escuro",
-    "system": "Sistema",
     "toLight": "Mudar para o tema claro",
-    "toDark": "Mudar para o tema escuro",
-    "toSystem": "Mudar para o tema do sistema"
+    "toDark": "Mudar para o tema escuro"
   },
   "Locale": {
     "switchToEn": "Mudar para inglês",

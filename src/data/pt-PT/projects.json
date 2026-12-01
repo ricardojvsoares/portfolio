@@ -1,61 +1,138 @@
 [
   {
-    "slug": "signalboard",
-    "title": "Signalboard",
-    "summary": "Painel de operações em tempo real para uma frota de workers distribuídos, com estado em tempo real e linhas de tempo de incidentes.",
-    "year": 2025,
-    "tags": ["Next.js", "WebSockets", "Postgres"],
+    "slug": "distributed-dotnet-backend",
+    "title": "Backend .NET distribuído",
+    "kind": "Plataforma de backend",
+    "summary": "Uma base de backend em .NET 10 com API, workers em segundo plano, message broker, cache, armazenamento de objetos e telemetria, tudo arrancado a partir de um único ficheiro Docker Compose.",
+    "year": 2026,
+    "tags": [".NET 10", "PostgreSQL", "RabbitMQ", "Redis", "Docker"],
     "featured": true,
-    "links": {},
-    "body": "O Signalboard começou como um protótipo de fim de semana para monitorizar trabalhos em segundo plano e cresceu até se tornar a superfície diária de operações de uma pequena equipa de plataforma. A parte difícil não foram os gráficos — foi manter a interface calma enquanto os eventos chegam em rajadas.\n\nConstruí um fluxo de eventos tipado, uma linha de tempo compacta de incidentes e filtros que ficam no URL, para que os engenheiros de serviço possam partilhar vistas exatas. A latência ficou abaixo de algumas centenas de milissegundos num VPS modesto.",
+    "links": {
+      "repo": "https://github.com/ricardojvsoares/TemplateBackendDotNet"
+    },
+    "highlights": [
+      "Autenticação JWT com refresh tokens, registo, fim de sessão e alteração de palavra-passe",
+      "Políticas de autorização baseadas em permissões e gestão de utilizadores",
+      "Ficheiros carregados processados de forma assíncrona por um worker dedicado, através do RabbitMQ",
+      "Tarefas recorrentes (cron) executadas por um serviço de agendamento separado",
+      "Cache e limitação de pedidos (rate limiting) suportadas por Redis",
+      "Traces e logs OpenTelemetry exportados para o dashboard do Aspire"
+    ],
+    "body": "É o ponto de partida que uso para serviços de backend que precisam de mais do que um único processo de API. A Web API publica trabalho no RabbitMQ, um worker FileProcessor consome-o e um worker Scheduler executa tarefas recorrentes, como a limpeza de refresh tokens expirados.\n\nA solução segue Clean Architecture, com projetos Domain, Application, Infrastructure, Persistence e Web API cujas dependências apontam para o centro. Os endpoints estão agrupados em módulos Carter, os comandos são tratados através do Wolverine e as falhas circulam como resultados ErrorOr em vez de exceções. O acesso a dados usa Dapper sobre Npgsql e as migrações são aplicadas pelo DbUp num contentor próprio.\n\nÀ volta do código está a parte operacional: Redis para cache e limitação de pedidos, MinIO para armazenamento compatível com S3, envio de emails através do Resend, logging estruturado com Serilog e OpenTelemetry ligado ao dashboard do Aspire. Um único docker-compose.yml arranca toda a stack e um hook de pre-commit corre os testes da camada de aplicação.",
     "architecture": [
       {
-        "label": "Client",
-        "detail": "Interface Next.js com filtros no URL e uma linha de tempo de incidentes simples e clara."
+        "label": "Web API",
+        "detail": "ASP.NET Core com módulos Carter, versionamento de API, documentação Scalar e rate limiting em Redis."
       },
       {
-        "label": "Realtime",
-        "detail": "Stream WebSocket tipado a partir dos heartbeats dos workers."
+        "label": "Application",
+        "detail": "Comandos e handlers para autenticação, utilizadores e ficheiros, despachados através do Wolverine."
       },
       {
-        "label": "API",
-        "detail": "Handlers Node normalizam eventos e agregam incidentes."
+        "label": "Domain",
+        "detail": "Entidades, catálogo de permissões, regras de negócio e erros tipados."
       },
       {
-        "label": "DB",
-        "detail": "Postgres armazena incidentes, estado dos workers e segmentos da linha de tempo."
+        "label": "Persistence",
+        "detail": "Consultas Dapper sobre PostgreSQL, com migrações aplicadas pelo DbUp."
+      },
+      {
+        "label": "Infrastructure",
+        "detail": "Tokens, hashing de palavras-passe, cache, mensagens RabbitMQ, armazenamento MinIO e email com Resend."
       },
       {
         "label": "Workers",
-        "detail": "Runners distribuídos emitem estados e sinais de falha."
+        "detail": "O FileProcessor consome mensagens de upload; o Scheduler executa tarefas cron recorrentes."
+      },
+      {
+        "label": "Observabilidade",
+        "detail": "Serilog e OpenTelemetry a exportar traces e logs para o dashboard do Aspire."
       }
     ]
   },
   {
-    "slug": "ledger-lite",
-    "title": "Ledger Lite",
-    "summary": "CLI de finanças pessoais e aplicação web complementar que importa CSV e reconcilia categorias sem acesso à conta bancária.",
-    "year": 2024,
-    "tags": ["TypeScript", "SQLite", "tRPC"],
+    "slug": "dotnet-web-api",
+    "title": "Web API .NET com autorização por permissões",
+    "kind": "API REST",
+    "summary": "Uma API REST em .NET 10 com autorização JWT baseada em permissões, rotação de refresh tokens e uma separação entre migrações EF Core e consultas Dapper em tempo de execução.",
+    "year": 2026,
+    "tags": [".NET 10", "PostgreSQL", "EF Core", "Dapper", "Docker"],
     "featured": true,
-    "links": {},
-    "body": "O Ledger Lite mantém os dados financeiros localmente. Uma CLI analisa ficheiros CSV bancários, uma pequena interface web permite rever categorias e tudo é sincronizado através de um ficheiro SQLite local.\n\nA escolha de design mais interessante foi tratar a CLI como fonte de verdade e a aplicação web como superfície de revisão — menos magia, auditorias mais fáceis.",
+    "links": {
+      "repo": "https://github.com/ricardojvsoares/WebApi.Template"
+    },
+    "highlights": [
+      "Os access tokens incluem claims de permissão no formato ação:recurso",
+      "Os refresh tokens rodam a cada utilização; reutilizar um token revogado invalida toda a família",
+      "Endpoints de Todo, Product e User, cada um protegido pelas suas permissões",
+      "O EF Core define o esquema e as migrações; o Dapper trata do acesso a dados em execução",
+      "Validação com FluentValidation e documentação interativa com Scalar",
+      "Configuração Docker Compose e um workflow GitHub Actions que publica a imagem"
+    ],
+    "body": "Uma API em Clean Architecture centrada em fazer bem a autenticação e a autorização. Cada endpoint declara a permissão de que precisa, como read:todo ou delete:product, e os access tokens transportam essas permissões como claims.\n\nOs refresh tokens rodam sempre que são usados. Se um token já revogado for apresentado de novo, toda a família de tokens é invalidada, o que limita os danos de um token comprometido.\n\nO EF Core define o esquema e as migrações, enquanto as leituras e escritas em execução passam pelo Dapper, para manter as consultas explícitas. O Wolverine funciona como mediador em processo, o Carter organiza os endpoints e o repositório inclui um guia passo a passo para acrescentar novas funcionalidades.",
     "architecture": [
       {
-        "label": "CLI",
-        "detail": "Importador TypeScript analisa ficheiros CSV e escreve linhas categorizadas."
+        "label": "Web API",
+        "detail": "Endpoints HTTP com Carter, versionamento, configuração de autenticação e documentação Scalar."
       },
       {
-        "label": "Web UI",
-        "detail": "Superfície de revisão para correções de categorias e vistas mensais."
+        "label": "Application",
+        "detail": "Comandos, consultas, validadores FluentValidation e handlers Wolverine."
       },
       {
-        "label": "tRPC",
-        "detail": "Procedimentos tipados entre a interface e o processo Node local."
+        "label": "Domain",
+        "detail": "Entidades, permissões e interfaces de repositório."
       },
       {
-        "label": "SQLite",
-        "detail": "Ledger num único ficheiro — a verdade fica no disco."
+        "label": "Infrastructure",
+        "detail": "Hashing de palavras-passe, emissão de JWT e rotação de refresh tokens."
+      },
+      {
+        "label": "Persistence",
+        "detail": "Esquema e migrações EF Core, repositórios Dapper e dados iniciais."
+      }
+    ]
+  },
+  {
+    "slug": "nextjs-auth-dashboard",
+    "title": "Dashboard Next.js com autenticação",
+    "kind": "Aplicação front-end",
+    "summary": "Uma base de dashboard em Next.js 16 com autenticação do lado do servidor contra uma API REST: login através de uma server action, sessões em cookies httpOnly com renovação de tokens e uma estrutura pronta para novas páginas.",
+    "year": 2026,
+    "tags": ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS", "Zod"],
+    "featured": true,
+    "links": {
+      "repo": "https://github.com/ricardojvsoares/nextjs-template"
+    },
+    "highlights": [
+      "Login através de uma server action, com dados validados por Zod",
+      "Tokens guardados em cookies httpOnly, com o prefixo __Host- em produção",
+      "Access tokens expirados renovados no proxy do Next.js antes de a página ser renderizada",
+      "Cliente de API tipado para os endpoints de autenticação e de utilizadores",
+      "Estrutura com barra lateral, breadcrumbs, menu de perfil e seletor de idioma",
+      "Hook de pre-commit com Husky e Prettier para manter o código consistente"
+    ],
+    "body": "A contraparte front-end das minhas APIs .NET. A autenticação corre no servidor: o formulário de login submete para uma server action, os tokens ficam em cookies httpOnly que o JavaScript do browser não consegue ler e o proxy do Next.js renova um access token expirado antes de o pedido chegar à página.\n\nUma camada de fetch tipada envolve os endpoints de login, registo, renovação, fim de sessão e utilizador atual, com esquemas Zod a descrever as respostas. A área autenticada usa uma estrutura shadcn/ui com barra lateral, breadcrumbs, menu de perfil e seletor de idioma, pronta para receber novas páginas.",
+    "architecture": [
+      {
+        "label": "Rotas",
+        "detail": "App Router com grupos de rotas (auth) e (app) separados."
+      },
+      {
+        "label": "Server actions",
+        "detail": "Login e fim de sessão tratados no servidor, com validação Zod."
+      },
+      {
+        "label": "Sessão",
+        "detail": "Cookies httpOnly, renovação de tokens no proxy e redirecionamento para o login."
+      },
+      {
+        "label": "Cliente de API",
+        "detail": "Wrappers de fetch tipados para os endpoints de autenticação e de utilizadores."
+      },
+      {
+        "label": "Interface",
+        "detail": "Barra lateral shadcn/ui, breadcrumbs e menus de perfil e de idioma."
       }
     ]
   }

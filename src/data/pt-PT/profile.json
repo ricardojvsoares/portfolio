@@ -1,10 +1,57 @@
 {
   "name": "Ricardo Soares",
-  "role": "Engenheiro full-stack",
-  "headline": "Construo sistemas claros que as pessoas conseguem lançar.",
-  "bio": "Desenho e lanço produtos web com interfaces cuidadas, APIs sólidas e código que outras pessoas conseguem manter. Grande parte do meu trabalho situa-se entre o design de produto e os sistemas de backend — transformar requisitos difusos em algo que funciona em produção.",
-  "shortBio": "Construo produtos web de ponta a ponta — interfaces, APIs e toda a lógica que os mantém consistentes.",
+  "role": "Programador full-stack",
+  "headline": "Programador full-stack com foco em backend: APIs, serviços distribuídos e as aplicações web que os utilizam.",
+  "bio": "Construo plataformas web e APIs REST com ASP.NET e TypeScript e assumo funcionalidades de ponta a ponta, desde o desenho da base de dados até ao deploy. O meu foco é uma arquitetura limpa e uma boa experiência para quem desenvolve: código fácil de ler, de testar e de pôr a correr.\n\nAtualmente trabalho com .NET, Next.js e PostgreSQL e procuro uma função com maior responsabilidade técnica e a oportunidade de orientar outros programadores.",
+  "shortBio": "Construo produtos web de ponta a ponta, da base de dados e da API até à interface. A maior parte do meu trabalho acontece no backend, com .NET, PostgreSQL e serviços orientados a mensagens.",
   "location": "Aveiro, Portugal",
   "email": "geral.ricardosoares@gmail.com",
-  "resumeUrl": "/resume.pdf"
+  "resumeUrl": "/CV_Ricardo_Soares_PT.pdf",
+  "focus": ["C# / .NET", "TypeScript", "Next.js", "PostgreSQL", "RabbitMQ", "Docker"],
+  "skills": [
+    { "label": "Linguagens", "items": ["TypeScript", "JavaScript", "C#", "SQL"] },
+    { "label": "Backend", "items": [".NET", "Node.js", "Express", "REST"] },
+    { "label": "Front-end", "items": ["React", "Next.js", "HTML/CSS", "Tailwind CSS"] },
+    { "label": "Dados", "items": ["PostgreSQL", "Redis", "RabbitMQ"] },
+    { "label": "DevOps e cloud", "items": ["Docker", "AWS", "GitHub Actions"] },
+    { "label": "Práticas", "items": ["TDD", "Code review", "CI/CD", "Agile/Scrum"] }
+  ],
+  "experience": [
+    {
+      "role": "Programador full-stack",
+      "company": "Plex4It",
+      "place": "Ovar",
+      "period": "jan. 2026 – presente",
+      "points": [
+        "Desenvolvo backends em ASP.NET (.NET 10) e front-ends em Next.js para novas aplicações, organizadas em microsserviços.",
+        "Mantenho e atualizo cinco projetos legados.",
+        "Criei um template full-stack (backend e front-end) para iniciar novos projetos."
+      ]
+    },
+    {
+      "role": "Programador full-stack",
+      "company": "Odds:Gate",
+      "place": "Porto",
+      "period": "mai. 2025 – nov. 2025",
+      "points": [
+        "Desenvolvi componentes reutilizáveis em Svelte para plataformas e ferramentas internas.",
+        "Construí uma plataforma interna de gestão, teste e desenvolvimento de jogos de casino.",
+        "Migrei três sistemas legados para ASP.NET 9 e Docker."
+      ]
+    },
+    {
+      "role": "Programador de BI (estágio)",
+      "company": "Sunviauto",
+      "place": "Gaia",
+      "period": "jun. 2024 – dez. 2024",
+      "points": [
+        "Desenvolvi fluxos ETL e otimizei fórmulas DAX para reduzir os tempos de carregamento dos relatórios."
+      ]
+    }
+  ],
+  "education": {
+    "degree": "Licenciatura em Engenharia Informática",
+    "school": "Universidade Portucalense",
+    "period": "2021 – 2024"
+  }
 }

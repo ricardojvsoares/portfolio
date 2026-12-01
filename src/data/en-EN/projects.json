@@ -1,63 +1,156 @@
 [
   {
-    "slug": "signalboard",
-    "title": "Signalboard",
-    "summary": "Real-time ops dashboard for a distributed worker fleet, with live status and incident timelines.",
-    "year": 2025,
-    "tags": ["Next.js", "WebSockets", "Postgres"],
+    "slug": "distributed-dotnet-backend",
+    "title": "Distributed .NET Backend",
+    "kind": "Backend platform",
+    "summary": "A .NET 10 backend foundation with an API, background workers, a message broker, caching, object storage and telemetry, all running from one Docker Compose file.",
+    "year": 2026,
+    "tags": [
+      ".NET 10",
+      "PostgreSQL",
+      "RabbitMQ",
+      "Redis",
+      "Docker"
+    ],
     "featured": true,
-    "links": {},
-    "body": "Signalboard started as a weekend prototype for monitoring background jobs and grew into the daily ops surface for a small platform team. The hard part was not the charts — it was keeping the UI calm while events arrive in bursts.\n\nI built a typed event stream, a compact incident timeline, and URL-persisted filters so on-call engineers can share exact views. Latency stayed under a few hundred milliseconds on a modest VPS.",
+    "links": {
+      "repo": "https://github.com/ricardojvsoares/TemplateBackendDotNet"
+    },
+    "highlights": [
+      "JWT auth with refresh tokens, sign-up, logout and password changes",
+      "Permission-based authorisation policies and user management",
+      "File uploads processed asynchronously by a dedicated worker through RabbitMQ",
+      "Recurring jobs (cron) run by a separate scheduler service",
+      "Redis-backed caching and rate limiting",
+      "OpenTelemetry traces and logs exported to the Aspire dashboard"
+    ],
+    "body": "This is the starting point I use for backend services that need more than a single API process. The Web API publishes work to RabbitMQ, a FileProcessor worker consumes it, and a Scheduler worker runs recurring jobs such as purging expired refresh tokens.\n\nThe solution follows Clean Architecture, with Domain, Application, Infrastructure, Persistence and Web API projects whose dependencies point inwards. Endpoints are grouped into Carter modules, commands are handled through Wolverine, and failures travel as ErrorOr results instead of exceptions. Data access uses Dapper over Npgsql, and DbUp applies migrations from a dedicated migrator container.\n\nAround the code sits the operational side: Redis for caching and rate limiting, MinIO for S3-compatible storage, email through Resend, structured logging with Serilog, and OpenTelemetry wired into the Aspire dashboard. A single docker-compose.yml starts the whole stack, and a pre-commit hook runs the application tests.",
     "architecture": [
       {
-        "label": "Client",
-        "detail": "Next.js ops UI with URL-synced filters and a calm incident timeline."
+        "label": "Web API",
+        "detail": "ASP.NET Core with Carter modules, API versioning, Scalar docs and Redis rate limiting."
       },
       {
-        "label": "Realtime",
-        "detail": "Typed WebSocket event stream driven by worker fleet heartbeats."
+        "label": "Application",
+        "detail": "Commands and handlers for auth, users and files, dispatched through Wolverine."
       },
       {
-        "label": "API",
-        "detail": "Node handlers normalize events and aggregate incident data."
+        "label": "Domain",
+        "detail": "Entities, permission catalogue, business rules and typed errors."
       },
       {
-        "label": "DB",
-        "detail": "Postgres stores incidents, worker state, and timeline slices."
+        "label": "Persistence",
+        "detail": "Dapper queries over PostgreSQL, with migrations applied by DbUp."
+      },
+      {
+        "label": "Infrastructure",
+        "detail": "Tokens, password hashing, cache, RabbitMQ messaging, MinIO storage and Resend mail."
       },
       {
         "label": "Workers",
-        "detail": "Distributed job runners emit status and failure signals."
+        "detail": "FileProcessor consumes upload messages; Scheduler runs recurring cron jobs."
+      },
+      {
+        "label": "Observability",
+        "detail": "Serilog and OpenTelemetry exporting traces and logs to the Aspire dashboard."
       }
     ]
   },
   {
-    "slug": "ledger-lite",
-    "title": "Ledger Lite",
-    "summary": "Personal finance CLI and web companion that imports CSVs and reconciles categories without requiring a bank login.",
-    "year": 2024,
-    "tags": ["TypeScript", "SQLite", "tRPC"],
+    "slug": "dotnet-web-api",
+    "title": ".NET Web API with Permission-Based Auth",
+    "kind": "REST API",
+    "summary": "A .NET 10 REST API with permission-based JWT authorisation, refresh-token rotation and a split between EF Core migrations and Dapper for runtime queries.",
+    "year": 2026,
+    "tags": [
+      ".NET 10",
+      "PostgreSQL",
+      "EF Core",
+      "Dapper",
+      "Docker"
+    ],
     "featured": true,
     "links": {
-     
+      "repo": "https://github.com/ricardojvsoares/WebApi.Template"
     },
-    "body": "Ledger Lite keeps financial data local. A CLI parses bank CSVs, a small web UI reviews categories, and everything syncs through a local SQLite file.\n\nThe interesting design choice was treating the CLI as the source of truth and the web app as a review surface — less magic, easier audits.",
+    "highlights": [
+      "Access tokens carry action:resource permission claims",
+      "Refresh tokens rotate on use; replaying a revoked token invalidates the whole family",
+      "Todo, Product and User endpoints, each guarded by its own permissions",
+      "EF Core owns the schema and migrations; Dapper handles runtime data access",
+      "Validation with FluentValidation and interactive docs with Scalar",
+      "Docker Compose setup and a GitHub Actions workflow that publishes the image"
+    ],
+    "body": "A Clean Architecture API that focuses on getting authentication and authorisation right. Every endpoint declares the permission it needs, such as read:todo or delete:product, and access tokens carry those permissions as claims.\n\nRefresh tokens rotate each time they are used. If a token that has already been revoked is presented again, the whole token family is invalidated, which limits the damage of a leaked token.\n\nEF Core defines the schema and migrations, while runtime reads and writes go through Dapper to keep queries explicit. Wolverine works as the in-process mediator, Carter organises the endpoints, and the repository includes a step-by-step guide for adding new features.",
     "architecture": [
       {
-        "label": "CLI",
-        "detail": "TypeScript importer parses CSVs and writes categorized rows."
+        "label": "Web API",
+        "detail": "HTTP endpoints with Carter, versioning, auth wiring and Scalar docs."
       },
       {
-        "label": "Web UI",
-        "detail": "Review surface for category corrections and monthly views."
+        "label": "Application",
+        "detail": "Commands, queries, FluentValidation validators and Wolverine handlers."
       },
       {
-        "label": "tRPC",
-        "detail": "Typed procedures between the UI and local Node process."
+        "label": "Domain",
+        "detail": "Entities, permissions and repository interfaces."
       },
       {
-        "label": "SQLite",
-        "detail": "Single-file ledger — the source of truth stays on disk."
+        "label": "Infrastructure",
+        "detail": "Password hashing, JWT issuing and refresh-token rotation."
+      },
+      {
+        "label": "Persistence",
+        "detail": "EF Core schema and migrations, Dapper repositories and seeding."
+      }
+    ]
+  },
+  {
+    "slug": "nextjs-auth-dashboard",
+    "title": "Next.js Auth Dashboard",
+    "kind": "Front-end application",
+    "summary": "A Next.js 16 dashboard starter with server-side authentication against a REST API: login through a server action, httpOnly cookie sessions with token refresh, and an app shell ready for new pages.",
+    "year": 2026,
+    "tags": [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS",
+      "Zod"
+    ],
+    "featured": true,
+    "links": {
+      "repo": "https://github.com/ricardojvsoares/nextjs-template"
+    },
+    "highlights": [
+      "Login through a server action with Zod-validated input",
+      "Tokens kept in httpOnly cookies, using the __Host- prefix in production",
+      "Expired access tokens refreshed in the Next.js proxy before the page renders",
+      "Typed API client for auth and user endpoints",
+      "Sidebar shell with breadcrumbs, profile menu and language switcher",
+      "Husky pre-commit hook and Prettier for consistent code"
+    ],
+    "body": "The front-end counterpart to my .NET APIs. Authentication runs on the server: the login form submits to a server action, tokens are stored in httpOnly cookies that client-side JavaScript cannot read, and the Next.js proxy refreshes an expired access token before the request reaches the page.\n\nA typed fetch layer wraps the API endpoints for login, registration, refresh, logout and the current user, with Zod schemas describing the responses. The authenticated area uses a shadcn/ui sidebar shell with breadcrumbs, a profile menu and a language switcher, ready for new pages to be added.",
+    "architecture": [
+      {
+        "label": "Routes",
+        "detail": "App Router with separate (auth) and (app) route groups."
+      },
+      {
+        "label": "Server actions",
+        "detail": "Login and logout handled on the server, with Zod validation."
+      },
+      {
+        "label": "Session",
+        "detail": "httpOnly cookies, token refresh in the proxy and redirects to login."
+      },
+      {
+        "label": "API client",
+        "detail": "Typed fetch wrappers for auth and user endpoints."
+      },
+      {
+        "label": "UI shell",
+        "detail": "shadcn/ui sidebar, breadcrumbs, profile and language menus."
       }
     ]
   }

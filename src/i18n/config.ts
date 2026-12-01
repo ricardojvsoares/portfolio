@@ -15,3 +15,8 @@ export function resolveLocale(value: string | undefined | null): Locale {
   if (isLocale(value)) return value;
   return defaultLocale;
 }
+
+/** BCP 47 tag for <html lang>; "en-EN" is not a valid region subtag. */
+export function htmlLang(locale: Locale): string {
+  return locale === "en-EN" ? "en" : locale;
+}

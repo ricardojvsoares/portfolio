@@ -1,16 +1,25 @@
 "use client";
 
 import { useTheme } from "next-themes";
+import { useSyncExternalStore } from "react";
 
 import GhostFibers from "@/components/ui/ghost-fibers";
 
 export function GhostBackground() {
   const { resolvedTheme } = useTheme();
+  // The theme is only known in the browser; render nothing until hydrated so server and client HTML match.
+  const mounted = useSyncExternalStore(
+    noopSubscribe,
+    () => true,
+    () => false,
+  );
 
-  if (!resolvedTheme) return null;
+  if (!mounted || !resolvedTheme) return null;
 
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10">
+      {/* Scrim keeps text contrast stable over the animated fibres. */}
+      <div className="absolute inset-0 z-10 bg-background/55" />
       <GhostFibers
         lineColor="#1a9f6a"
         glowColor="#121a22"
@@ -30,8 +39,8 @@ export function GhostBackground() {
         lineSpacing={2}
         lineSharpness={16}
         glowFalloff={10}
-        glowIntensity={1.6}
-        brightness={2}
+        glowIntensity={0.9}
+        brightness={1.1}
         vignette={0.8}
         grain={0.05}
         dpr={1}
@@ -41,4 +50,8 @@ export function GhostBackground() {
       />
     </div>
   );
+}
+
+function noopSubscribe() {
+  return () => {};
 }

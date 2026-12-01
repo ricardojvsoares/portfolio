@@ -33,6 +33,11 @@ export function Providers({ children }: { children: React.ReactNode }) {
       defaultTheme="system"
       enableSystem
       disableTransitionOnChange
+      // The inline theme script must run from the server HTML. On the client, React 19
+      // warns about rendering <script>, so mark it inert there (it already ran).
+      scriptProps={
+        typeof window === "undefined" ? undefined : { type: "application/json" }
+      }
     >
       <ThemeColorMeta />
       {children}

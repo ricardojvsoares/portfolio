@@ -37,11 +37,13 @@ export type ArchitectureLayer = {
 export type Project = {
   slug: string;
   title: string;
+  kind: string;
   summary: string;
   year: number;
   tags: string[];
   featured: boolean;
   links: ProjectLinks;
+  highlights: string[];
   body: string;
   architecture?: ArchitectureLayer[];
 };
@@ -93,7 +95,7 @@ export async function getFeaturedProjects(locale?: Locale): Promise<Project[]> {
 
 export async function getProjectBySlug(
   slug: string,
-  locale?: Locale
+  locale?: Locale,
 ): Promise<Project | undefined> {
   const projects = await getProjects(locale);
   return projects.find((project) => project.slug === slug);

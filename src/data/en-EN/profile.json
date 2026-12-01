@@ -1,10 +1,57 @@
 {
   "name": "Ricardo Soares",
-  "role": "Full-stack engineer",
-  "headline": "Builds clear systems people can ship.",
-  "bio": "I design and ship web products with thoughtful interfaces, solid APIs, and code that other people can maintain. Most of my work sits between product design and backend systems — turning fuzzy requirements into something that runs in production.",
-  "shortBio": "I build web products end to end — interfaces, APIs, and the glue that keeps them working together.",
+  "role": "Full-stack developer",
+  "headline": "Backend-leaning full-stack developer building APIs, distributed services and the web apps on top of them.",
+  "bio": "I build web platforms and REST APIs with ASP.NET and TypeScript, and I am comfortable owning a feature end to end, from database design to deployment. My focus is clean architecture and a good developer experience: code that is easy to read, easy to test and easy to run.\n\nI currently work with .NET, Next.js and PostgreSQL, and I am looking for a role with greater technical ownership and the chance to mentor other developers.",
+  "shortBio": "I build web products end to end, from the database and the API to the interface. Most of my work happens on the backend, with .NET, PostgreSQL and message-driven services.",
   "location": "Aveiro, Portugal",
   "email": "geral.ricardosoares@gmail.com",
-  "resumeUrl": "/resume.pdf"
+  "resumeUrl": "/CV_Ricardo_Soares_EN.pdf",
+  "focus": ["C# / .NET", "TypeScript", "Next.js", "PostgreSQL", "RabbitMQ", "Docker"],
+  "skills": [
+    { "label": "Languages", "items": ["TypeScript", "JavaScript", "C#", "SQL"] },
+    { "label": "Backend", "items": [".NET", "Node.js", "Express", "REST"] },
+    { "label": "Front end", "items": ["React", "Next.js", "HTML/CSS", "Tailwind CSS"] },
+    { "label": "Data", "items": ["PostgreSQL", "Redis", "RabbitMQ"] },
+    { "label": "DevOps & cloud", "items": ["Docker", "AWS", "GitHub Actions"] },
+    { "label": "Practices", "items": ["TDD", "Code review", "CI/CD", "Agile/Scrum"] }
+  ],
+  "experience": [
+    {
+      "role": "Full-stack developer",
+      "company": "Plex4It",
+      "place": "Ovar",
+      "period": "Jan 2026 – present",
+      "points": [
+        "Build ASP.NET (.NET 10) backends and Next.js front ends for new applications, structured as microservices.",
+        "Maintain and update five legacy projects.",
+        "Created a full-stack template (backend and front end) for starting new projects."
+      ]
+    },
+    {
+      "role": "Full-stack developer",
+      "company": "Odds:Gate",
+      "place": "Porto",
+      "period": "May 2025 – Nov 2025",
+      "points": [
+        "Built reusable Svelte components for internal platforms and tools.",
+        "Built an internal platform for managing, testing and developing casino games.",
+        "Migrated three legacy systems to ASP.NET 9 and Docker."
+      ]
+    },
+    {
+      "role": "BI developer (internship)",
+      "company": "Sunviauto",
+      "place": "Gaia",
+      "period": "Jun 2024 – Dec 2024",
+      "points": [
+        "Developed ETL workflows and optimised DAX formulas to reduce report load times."
+      ]
+    }
+  ],
+  "education": {
+    "degree": "BSc in Computer Engineering",
+    "school": "Universidade Portucalense",
+    "period": "2021 – 2024"
+  }
 }

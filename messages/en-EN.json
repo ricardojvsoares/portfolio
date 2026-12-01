@@ -1,9 +1,10 @@
 {
   "Meta": {
-    "aboutDescription": "Background, focus, and how I work.",
-    "contactDescription": "Get in touch about a project or role.",
-    "workDescription": "Selected projects and experiments.",
-    "projectFallback": "Project"
+    "aboutDescription": "Experience, skills and how I work as a backend-leaning full-stack developer.",
+    "contactDescription": "Get in touch about a role, a project or a question.",
+    "workDescription": "Selected open-source projects: .NET backends, APIs and Next.js applications.",
+    "projectFallback": "Project",
+    "notFound": "Page not found"
   },
   "Nav": {
     "groups": {
@@ -11,66 +12,92 @@
       "work": "Work",
       "connect": "Connect"
     },
-    "primary": "Primary",
+    "primary": "Main navigation",
     "skip": "Skip to content",
     "openMenu": "Open menu",
-    "closeMenu": "Close menu"
+    "closeMenu": "Close menu",
+    "home": "Ricardo Soares, home page"
   },
   "Hero": {
-    "viewWork": "View work",
-    "contact": "Contact"
+    "eyebrow": "Available for new opportunities",
+    "viewWork": "View projects",
+    "contact": "Get in touch",
+    "panelTitle": "profile",
+    "role": "role",
+    "location": "location",
+    "stack": "stack",
+    "code": "code"
   },
   "Home": {
-    "selectedWork": "Selected work",
+    "selectedWork": "Selected projects",
+    "selectedWorkIntro": "Open-source work I use as a foundation for real applications.",
     "allProjects": "All projects",
     "about": "About",
-    "readMore": "Read more"
+    "readMore": "More about me"
   },
   "About": {
     "title": "About",
-    "replaceHint": "Replace this copy in <path></path>.",
-    "contact": "Contact",
-    "resume": "Resume"
+    "experience": "Experience",
+    "skills": "Skills",
+    "education": "Education",
+    "contact": "Get in touch",
+    "resume": "Download CV (PDF)"
   },
   "Contact": {
     "title": "Contact",
-    "intro": "Say hello about a role, collaboration, or question.",
+    "intro": "Have a role, a project or a question? Send a message and I will reply as soon as possible.",
     "name": "Name",
     "email": "Email",
     "message": "Message",
-    "namePlaceholder": "Ricardo Soares…",
-    "emailPlaceholder": "geral.ricardosoares@gmail.com…",
-    "messagePlaceholder": "What should we talk about…",
+    "namePlaceholder": "Your name",
+    "emailPlaceholder": "you@example.com",
+    "messagePlaceholder": "How can I help?",
     "send": "Send message",
-    "orEmail": "Or email directly",
-    "sent": "Opening your email client…"
+    "sending": "Sending…",
+    "success": "Thank you! Your message has been sent. I will get back to you soon.",
+    "orEmail": "Prefer email? Write to me directly",
+    "direct": "Or reach me at",
+    "errors": {
+      "nameRequired": "Please enter your name.",
+      "nameTooLong": "The name must be 100 characters or fewer.",
+      "emailInvalid": "Please enter a valid email address.",
+      "messageTooShort": "The message must be at least 10 characters long.",
+      "messageTooLong": "The message must be 5000 characters or fewer.",
+      "invalid": "Please correct the highlighted fields.",
+      "failed": "The message could not be sent. Please try again in a moment or send an email directly.",
+      "unavailable": "The contact form is temporarily unavailable. Please send an email directly."
+    }
   },
   "Work": {
-    "title": "Work",
-    "intro": "Projects and experiments. Swap the mock entries in <path></path>.",
-    "empty": "No projects yet. Add entries in <path></path>.",
+    "title": "Projects",
+    "intro": "Selected open-source projects. Each one is a foundation I use to start real applications, built with the same care as production code.",
     "live": "Live site",
-    "repo": "Repository",
+    "repo": "View on GitHub",
     "back": "All projects",
-    "architecture": "How it’s built"
+    "details": "View project",
+    "highlights": "Highlights",
+    "overview": "Overview",
+    "architecture": "How it is built",
+    "stack": "Stack",
+    "opensInNewTab": "(opens in a new tab)"
   },
   "NotFound": {
     "title": "Page not found",
-    "body": "That route does not exist. Head home or browse the project list.",
-    "home": "Home",
-    "work": "Work"
+    "body": "This page does not exist or has moved. Go back to the home page or browse the projects.",
+    "home": "Home page",
+    "work": "Projects"
+  },
+  "Footer": {
+    "built": "Designed and built with Next.js.",
+    "source": "Source code"
   },
   "Theme": {
-    "label": "Color theme",
-    "light": "Light",
-    "dark": "Dark",
-    "system": "System",
+    "label": "Colour theme",
     "toLight": "Switch to light theme",
-    "toDark": "Switch to dark theme",
-    "toSystem": "Switch to system theme"
+    "toDark": "Switch to dark theme"
   },
   "Locale": {
     "switchToEn": "Switch to English",
-    "switchToPt": "Mudar para português"
+    "switchToPt": "Switch to Portuguese"
   }
 }
