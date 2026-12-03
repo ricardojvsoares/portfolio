@@ -19,21 +19,22 @@
     "home": "Ricardo Soares, página inicial"
   },
   "Hero": {
-    "eyebrow": "Disponível para novas oportunidades",
     "viewWork": "Ver projetos",
     "contact": "Entrar em contacto",
-    "panelTitle": "perfil",
-    "role": "função",
-    "location": "local",
-    "stack": "stack",
-    "code": "código"
+    "trace": "Seguir um pedido"
   },
   "Home": {
     "selectedWork": "Projetos em destaque",
     "selectedWorkIntro": "Trabalho open source que uso como base para aplicações reais.",
     "allProjects": "Todos os projetos",
     "about": "Sobre mim",
-    "readMore": "Saber mais"
+    "readMore": "Saber mais",
+    "howIBuild": "Como construo",
+    "principles": [
+      "Fácil de ler.",
+      "Fácil de testar.",
+      "Fácil de pôr a correr."
+    ]
   },
   "About": {
     "title": "Sobre mim",
@@ -41,7 +42,8 @@
     "skills": "Competências",
     "education": "Formação académica",
     "contact": "Entrar em contacto",
-    "resume": "Descarregar CV (PDF)"
+    "resume": "Descarregar CV (PDF)",
+    "timeline": "Cronologia, de 2021 até hoje"
   },
   "Contact": {
     "title": "Contacto",
@@ -54,7 +56,7 @@
     "messagePlaceholder": "Em que posso ajudar?",
     "send": "Enviar mensagem",
     "sending": "A enviar…",
-    "success": "Obrigado! A sua mensagem foi enviada. Entrarei em contacto em breve.",
+    "success": "A sua mensagem foi enviada. Responderei em breve.",
     "orEmail": "Prefere email? Escreva-me diretamente",
     "direct": "Ou contacte-me através de",
     "errors": {
@@ -66,7 +68,10 @@
       "invalid": "Corrija os campos assinalados.",
       "failed": "Não foi possível enviar a mensagem. Tente novamente dentro de momentos ou envie um email diretamente.",
       "unavailable": "O formulário de contacto está temporariamente indisponível. Envie um email diretamente."
-    }
+    },
+    "copy": "Copiar endereço",
+    "copied": "Copiado",
+    "closeTitle": "Tem uma função ou um sistema em mente?"
   },
   "Work": {
     "title": "Projetos",
@@ -77,9 +82,12 @@
     "details": "Ver projeto",
     "highlights": "Destaques",
     "overview": "Visão geral",
+    "kind": "Tipo",
+    "year": "Ano",
     "architecture": "Como está construído",
     "stack": "Stack",
-    "opensInNewTab": "(abre num novo separador)"
+    "opensInNewTab": "(abre num novo separador)",
+    "schematicOf": "Como o {title} se articula"
   },
   "NotFound": {
     "title": "Página não encontrada",

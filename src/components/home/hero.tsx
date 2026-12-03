@@ -1,118 +1,100 @@
-import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
+import type { CSSProperties } from "react";
 
+import { Schematic } from "@/components/schematic/schematic";
 import { Button } from "@/components/ui/button";
-import type { Profile } from "@/lib/content";
+import type { Diagram } from "@/data/diagrams";
+import type { Profile, Project } from "@/lib/content";
 
-export function Hero({
-  profile,
-  githubUrl,
-}: {
-  profile: Profile;
-  githubUrl?: string;
-}) {
-  const t = useTranslations("Hero");
-
+/** Splits a word into characters that rise once into place, continuing the stagger index. */
+function RiseWord({ word, start }: { word: string; start: number }) {
   return (
-    <section className="site-container grid items-center gap-12 pt-6 pb-16 sm:pt-10 sm:pb-24 lg:min-h-[calc(100svh-6rem)] lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-16 lg:py-16">
-      <div className="min-w-0">
-        <p className="animate-rise inline-flex items-center gap-2 rounded-full border border-phosphor/30 bg-phosphor/10 px-3 py-1 font-mono text-xs text-foreground">
-          <span className="status-dot" aria-hidden="true" />
-          {t("eyebrow")}
-        </p>
-        <h1
-          translate="no"
-          className="font-display animate-rise mt-6 text-[clamp(3rem,13vw,7.5rem)] leading-[0.92] font-semibold tracking-tight text-foreground"
-        >
-          {profile.name}
-        </h1>
-        <p className="animate-rise-delay mt-5 font-mono text-sm tracking-wide text-phosphor sm:text-base">
-          <span aria-hidden="true" className="text-muted-foreground">
-            {"> "}
-          </span>
-          {profile.role}
-        </p>
-        <p className="animate-rise-delay-2 mt-4 max-w-xl text-lg leading-relaxed text-foreground/90 sm:text-xl">
-          {profile.headline}
-        </p>
-        <div className="animate-rise-delay-3 mt-9 flex flex-col gap-3 min-[420px]:flex-row min-[420px]:flex-wrap">
-          <Button
-            render={<Link href="/projects" />}
-            size="lg"
-            className="group/cta h-11 rounded-md px-5"
-          >
-            {t("viewWork")}
-            <ArrowRight
-              aria-hidden="true"
-              className="transition-transform duration-200 group-hover/cta:translate-x-0.5"
-            />
-          </Button>
-          <Button
-            render={<Link href="/contact" />}
-            variant="outline"
-            size="lg"
-            className="h-11 rounded-md border-foreground/20 bg-card/60 px-5 backdrop-blur-sm"
-          >
-            {t("contact")}
-          </Button>
-        </div>
-      </div>
-
-      <div className="animate-rise-delay-2 min-w-0">
-        <div className="terminal-panel overflow-hidden rounded-xl border border-border bg-card/80 shadow-[0_24px_60px_-30px_rgb(0_0_0/0.6)] backdrop-blur-md">
-          <div className="flex items-center gap-2 border-b border-border px-4 py-3">
-            <span className="size-2.5 rounded-full bg-foreground/15" aria-hidden="true" />
-            <span className="size-2.5 rounded-full bg-foreground/15" aria-hidden="true" />
-            <span className="size-2.5 rounded-full bg-phosphor/70" aria-hidden="true" />
-            <span className="ml-2 truncate font-mono text-xs text-muted-foreground">
-              ~/ricardo — {t("panelTitle")}
-            </span>
-          </div>
-          <dl className="space-y-4 p-5 font-mono text-sm sm:p-6">
-            <Row label={t("role")}>{profile.role}</Row>
-            <Row label={t("location")}>{profile.location}</Row>
-            <Row label={t("stack")}>
-              <ul className="flex flex-wrap gap-1.5">
-                {profile.focus.map((item) => (
-                  <li
-                    key={item}
-                    translate="no"
-                    className="rounded border border-border bg-background/60 px-2 py-0.5 text-xs"
-                  >
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </Row>
-            {githubUrl ? (
-              <Row label={t("code")}>
-                <a
-                  href={githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  translate="no"
-                  className="break-all text-phosphor underline-offset-4 transition-colors duration-200 hover:underline"
-                >
-                  {githubUrl.replace(/^https:\/\//, "")}
-                </a>
-              </Row>
-            ) : null}
-            <div className="pt-1 text-muted-foreground" aria-hidden="true">
-              $ <span className="cursor-blink" />
-            </div>
-          </dl>
-        </div>
-      </div>
-    </section>
+    <span aria-hidden="true" className="rise-line">
+      {[...word].map((char, i) => (
+        <span key={i} className="rise-char" style={{ "--i": start + i } as CSSProperties}>
+          {char}
+        </span>
+      ))}
+    </span>
   );
 }
 
-function Row({ label, children }: { label: string; children: React.ReactNode }) {
+// One column of the twelve, plus its gap: the indent everything after the first name hangs from.
+const INDENT = "calc((100% - 4 * var(--gap-columns)) / 5 + var(--gap-columns))";
+
+export function Hero({
+  profile,
+  project,
+  diagram,
+}: {
+  profile: Profile;
+  project?: Project;
+  diagram?: Diagram;
+}) {
+  const t = useTranslations("Hero");
+  const work = useTranslations("Work");
+  const [first, ...rest] = profile.name.split(" ");
+  const last = rest.join(" ");
+
   return (
-    <div className="grid grid-cols-[5.5rem_minmax(0,1fr)] items-baseline gap-3">
-      <dt className="text-muted-foreground">{label}</dt>
-      <dd className="min-w-0 text-foreground">{children}</dd>
-    </div>
+    <section
+      aria-labelledby="hero-title"
+      className="proof proof-fade relative flex items-center overflow-x-clip pt-8 pb-20 lg:min-h-[calc(100svh-4.5rem)] lg:py-12"
+    >
+      <div className="site-container grid items-center gap-y-16 lg:grid-cols-12 lg:gap-x-[var(--gap-columns)]">
+        <div className="relative min-w-0 lg:col-span-5">
+          {/* The construction line "Soares", the headline and the actions hang from. */}
+          <span
+            aria-hidden="true"
+            className="guide-y pointer-events-none absolute -bottom-32 hidden lg:block"
+            style={{ left: `calc(${INDENT} - 20px)`, top: "calc(var(--text-hero) * 0.95)" }}
+          />
+          <h1
+            id="hero-title"
+            className="max-w-none text-[length:var(--text-hero)] leading-[0.9] tracking-[-0.035em]"
+          >
+            <span className="sr-only">{profile.name}</span>
+            <RiseWord word={first} start={0} />
+            <span className="block pl-[0.6em] lg:pl-[var(--indent)]" style={{ "--indent": INDENT } as CSSProperties}>
+              <RiseWord word={last} start={first.length} />
+            </span>
+          </h1>
+
+          <div className="lg:pl-[var(--indent)]" style={{ "--indent": INDENT } as CSSProperties}>
+            <p className="lead mt-8 text-ink-2">{profile.headline}</p>
+            <div className="mt-9 flex flex-col gap-3 min-[26rem]:flex-row min-[26rem]:flex-wrap">
+              <Button render={<Link href="/projects" />}>{t("viewWork")}</Button>
+              <Button render={<Link href="/contact" />} variant="outline">
+                {t("contact")}
+              </Button>
+            </div>
+            <p className="mt-8 text-sm text-muted">
+              {profile.role}, {profile.location}
+            </p>
+          </div>
+        </div>
+
+        {project && diagram ? (
+          <div className="min-w-0 lg:col-span-7 lg:col-start-6">
+            <div className="crop sheet px-5 pt-6 pb-3 sm:px-8 sm:pt-7">
+              <div className="mb-6 flex items-baseline justify-between gap-6 border-b border-ink pb-4">
+                <h2 className="max-w-none text-[1.0625rem] leading-tight sm:text-title">
+                  <Link href={`/projects/${project.slug}`} className="draw-line">
+                    {project.title}
+                  </Link>
+                </h2>
+                <p className="shrink-0 text-sm text-muted tabular-nums">{project.year}</p>
+              </div>
+              <Schematic
+                diagram={diagram}
+                title={work("schematicOf", { title: project.title })}
+                traceLabel={t("trace")}
+              />
+            </div>
+          </div>
+        ) : null}
+      </div>
+    </section>
   );
 }

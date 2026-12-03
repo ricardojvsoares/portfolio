@@ -2,9 +2,16 @@ import { ImageResponse } from "next/og";
 
 import { getProfile } from "@/lib/content";
 
-export const alt = "Ricardo Soares — Full-stack developer";
+export const alt = "Ricardo Soares, full-stack developer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+
+// The Studio palette as sRGB, since the image renderer has no access to the CSS tokens.
+const paper = "#f3f7f8";
+const ink = "#0b1524";
+const ink2 = "#38434f";
+const accent = "#ea7a2c";
+const dot = "rgba(11,21,36,0.16)";
 
 export default async function OpengraphImage() {
   const profile = await getProfile();
@@ -17,39 +24,20 @@ export default async function OpengraphImage() {
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          justifyContent: "space-between",
-          padding: 72,
-          background: "#0a0f14",
-          backgroundImage:
-            "radial-gradient(circle at 85% 20%, rgba(61,220,151,0.22), transparent 45%)",
-          color: "#e6edf3",
-          fontFamily: "sans-serif",
+          justifyContent: "flex-end",
+          padding: 80,
+          background: paper,
+          backgroundImage: `radial-gradient(circle at 1px 1px, ${dot} 1px, transparent 1.4px)`,
+          backgroundSize: "24px 24px",
+          color: ink,
         }}
       >
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            width: 88,
-            height: 88,
-            borderRadius: 18,
-            border: "3px solid rgba(61,220,151,0.5)",
-            color: "#3ddc97",
-            fontSize: 40,
-            fontWeight: 700,
-          }}
-        >
-          RJ
+        <div style={{ display: "flex", flexDirection: "column", position: "relative" }}>
+          <div style={{ fontSize: 120, letterSpacing: -4, lineHeight: 1 }}>{profile.name}</div>
+          <div style={{ height: 1, background: accent, marginTop: 10 }} />
         </div>
-        <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 96, fontWeight: 700, letterSpacing: -3 }}>{profile.name}</div>
-          <div style={{ marginTop: 12, fontSize: 36, color: "#3ddc97", fontFamily: "monospace" }}>
-            {`> ${profile.role}`}
-          </div>
-          <div style={{ marginTop: 24, fontSize: 30, color: "#8d9cab", maxWidth: 960 }}>
-            {profile.headline}
-          </div>
+        <div style={{ marginTop: 36, fontSize: 32, lineHeight: 1.35, color: ink2, maxWidth: 900 }}>
+          {profile.headline}
         </div>
       </div>
     ),

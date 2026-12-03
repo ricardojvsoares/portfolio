@@ -7,14 +7,67 @@
   "location": "Aveiro, Portugal",
   "email": "geral.ricardosoares@gmail.com",
   "resumeUrl": "/CV_Ricardo_Soares_EN.pdf",
-  "focus": ["C# / .NET", "TypeScript", "Next.js", "PostgreSQL", "RabbitMQ", "Docker"],
+  "focus": [
+    "C# / .NET",
+    "TypeScript",
+    "Next.js",
+    "PostgreSQL",
+    "RabbitMQ",
+    "Docker"
+  ],
   "skills": [
-    { "label": "Languages", "items": ["TypeScript", "JavaScript", "C#", "SQL"] },
-    { "label": "Backend", "items": [".NET", "Node.js", "Express", "REST"] },
-    { "label": "Front end", "items": ["React", "Next.js", "HTML/CSS", "Tailwind CSS"] },
-    { "label": "Data", "items": ["PostgreSQL", "Redis", "RabbitMQ"] },
-    { "label": "DevOps & cloud", "items": ["Docker", "AWS", "GitHub Actions"] },
-    { "label": "Practices", "items": ["TDD", "Code review", "CI/CD", "Agile/Scrum"] }
+    {
+      "label": "Languages",
+      "items": [
+        "TypeScript",
+        "JavaScript",
+        "C#",
+        "SQL"
+      ]
+    },
+    {
+      "label": "Backend",
+      "items": [
+        ".NET",
+        "Node.js",
+        "Express",
+        "REST"
+      ]
+    },
+    {
+      "label": "Front end",
+      "items": [
+        "React",
+        "Next.js",
+        "HTML/CSS",
+        "Tailwind CSS"
+      ]
+    },
+    {
+      "label": "Data",
+      "items": [
+        "PostgreSQL",
+        "Redis",
+        "RabbitMQ"
+      ]
+    },
+    {
+      "label": "DevOps & cloud",
+      "items": [
+        "Docker",
+        "AWS",
+        "GitHub Actions"
+      ]
+    },
+    {
+      "label": "Practices",
+      "items": [
+        "TDD",
+        "Code review",
+        "CI/CD",
+        "Agile/Scrum"
+      ]
+    }
   ],
   "experience": [
     {
@@ -26,7 +79,9 @@
         "Build ASP.NET (.NET 10) backends and Next.js front ends for new applications, structured as microservices.",
         "Maintain and update five legacy projects.",
         "Created a full-stack template (backend and front end) for starting new projects."
-      ]
+      ],
+      "start": "2026-01",
+      "end": null
     },
     {
       "role": "Full-stack developer",
@@ -37,7 +92,9 @@
         "Built reusable Svelte components for internal platforms and tools.",
         "Built an internal platform for managing, testing and developing casino games.",
         "Migrated three legacy systems to ASP.NET 9 and Docker."
-      ]
+      ],
+      "start": "2025-05",
+      "end": "2025-11"
     },
     {
       "role": "BI developer (internship)",
@@ -46,12 +103,16 @@
       "period": "Jun 2024 – Dec 2024",
       "points": [
         "Developed ETL workflows and optimised DAX formulas to reduce report load times."
-      ]
+      ],
+      "start": "2024-06",
+      "end": "2024-12"
     }
   ],
   "education": {
     "degree": "BSc in Computer Engineering",
     "school": "Universidade Portucalense",
-    "period": "2021 – 2024"
+    "period": "2021 – 2024",
+    "start": "2021",
+    "end": "2024"
   }
 }

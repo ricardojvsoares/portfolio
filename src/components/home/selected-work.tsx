@@ -1,8 +1,6 @@
-import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 
-import { Reveal } from "@/components/motion/reveal";
 import { ProjectList } from "@/components/projects/project-list";
 import type { Project } from "@/lib/content";
 
@@ -10,31 +8,22 @@ export function SelectedWork({ projects }: { projects: Project[] }) {
   const t = useTranslations("Home");
 
   return (
-    <section aria-labelledby="selected-work" className="border-t border-border">
-      <div className="site-container py-16 sm:py-24">
-        <Reveal className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <div className="max-w-xl">
-            <p className="font-mono text-xs text-phosphor">{"// 01"}</p>
-            <h2
-              id="selected-work"
-              className="font-display mt-2 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl"
-            >
-              {t("selectedWork")}
-            </h2>
-            <p className="mt-3 text-foreground/80">{t("selectedWorkIntro")}</p>
+    <section aria-labelledby="selected-work" className="py-24 lg:py-40">
+      <div className="site-container">
+        <div className="grid gap-x-[var(--gap-columns)] gap-y-6 border-t border-ink pt-8 lg:grid-cols-12 lg:items-baseline">
+          <h2 id="selected-work" className="lg:col-span-6">
+            {t("selectedWork")}
+          </h2>
+          <div className="flex flex-col gap-4 lg:col-span-4 lg:col-start-9">
+            <p className="text-ink-2">{t("selectedWorkIntro")}</p>
+            <Link href="/projects" className="draw-line w-fit pb-0.5 font-medium text-ink">
+              {t("allProjects")}
+            </Link>
           </div>
-          <Link
-            href="/projects"
-            className="group inline-flex min-h-11 items-center gap-1.5 self-start font-mono text-sm text-foreground transition-colors duration-200 hover:text-phosphor sm:self-auto"
-          >
-            {t("allProjects")}
-            <ArrowRight
-              aria-hidden="true"
-              className="size-4 transition-transform duration-200 group-hover:translate-x-1"
-            />
-          </Link>
-        </Reveal>
-        <ProjectList projects={projects} />
+        </div>
+        <div className="mt-20 lg:mt-28">
+          <ProjectList projects={projects} />
+        </div>
       </div>
     </section>
   );

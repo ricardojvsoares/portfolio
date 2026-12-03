@@ -1,15 +1,18 @@
-import { Reveal } from "@/components/motion/reveal";
-import { ProjectCard } from "@/components/projects/project-card";
+import { RevealSheet, type SheetLayout } from "@/components/projects/project-card";
 import type { Project } from "@/lib/content";
 
+// Three compositions in turn so no two neighbouring sheets share a layout.
+const LAYOUTS: SheetLayout[] = ["left", "right", "wide"];
+
+/** The projects as a run of drawing sheets, the most recent first. */
 export function ProjectList({ projects }: { projects: Project[] }) {
   return (
-    <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+    <ol className="grid gap-y-28 lg:gap-y-40">
       {projects.map((project, index) => (
-        <Reveal key={project.slug} as="li" delayMs={index * 80} className="min-w-0">
-          <ProjectCard project={project} index={index} />
-        </Reveal>
+        <li key={project.slug}>
+          <RevealSheet project={project} layout={LAYOUTS[index % LAYOUTS.length]} />
+        </li>
       ))}
-    </ul>
+    </ol>
   );
 }

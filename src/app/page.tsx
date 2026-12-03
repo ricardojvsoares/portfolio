@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import { ViewTransition } from "react";
 
 import { AboutTeaser } from "@/components/home/about-teaser";
 import { Hero } from "@/components/home/hero";
 import { SelectedWork } from "@/components/home/selected-work";
-import { getFeaturedProjects, getProfile, getSocials } from "@/lib/content";
+import { getDiagram } from "@/data/diagrams";
+import { getFeaturedProjects, getProfile } from "@/lib/content";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -12,13 +14,16 @@ export const metadata: Metadata = {
 export default async function HomePage() {
   const profile = await getProfile();
   const featured = await getFeaturedProjects();
-  const github = (await getSocials()).find((social) => social.id === "github");
+  // The hero draws the first featured project that has a drawing.
+  const drawn = featured.find((project) => getDiagram(project.slug));
 
   return (
-    <>
-      <Hero profile={profile} githubUrl={github?.href} />
-      <SelectedWork projects={featured} />
-      <AboutTeaser profile={profile} />
-    </>
+    <ViewTransition enter="page" exit="page" default="none">
+      <div>
+        <Hero profile={profile} project={drawn} diagram={drawn ? getDiagram(drawn.slug) : undefined} />
+        <SelectedWork projects={featured.filter((project) => project.slug !== drawn?.slug)} />
+        <AboutTeaser profile={profile} />
+      </div>
+    </ViewTransition>
   );
 }

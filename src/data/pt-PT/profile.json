@@ -7,14 +7,67 @@
   "location": "Aveiro, Portugal",
   "email": "geral.ricardosoares@gmail.com",
   "resumeUrl": "/CV_Ricardo_Soares_PT.pdf",
-  "focus": ["C# / .NET", "TypeScript", "Next.js", "PostgreSQL", "RabbitMQ", "Docker"],
+  "focus": [
+    "C# / .NET",
+    "TypeScript",
+    "Next.js",
+    "PostgreSQL",
+    "RabbitMQ",
+    "Docker"
+  ],
   "skills": [
-    { "label": "Linguagens", "items": ["TypeScript", "JavaScript", "C#", "SQL"] },
-    { "label": "Backend", "items": [".NET", "Node.js", "Express", "REST"] },
-    { "label": "Front-end", "items": ["React", "Next.js", "HTML/CSS", "Tailwind CSS"] },
-    { "label": "Dados", "items": ["PostgreSQL", "Redis", "RabbitMQ"] },
-    { "label": "DevOps e cloud", "items": ["Docker", "AWS", "GitHub Actions"] },
-    { "label": "Práticas", "items": ["TDD", "Code review", "CI/CD", "Agile/Scrum"] }
+    {
+      "label": "Linguagens",
+      "items": [
+        "TypeScript",
+        "JavaScript",
+        "C#",
+        "SQL"
+      ]
+    },
+    {
+      "label": "Backend",
+      "items": [
+        ".NET",
+        "Node.js",
+        "Express",
+        "REST"
+      ]
+    },
+    {
+      "label": "Front-end",
+      "items": [
+        "React",
+        "Next.js",
+        "HTML/CSS",
+        "Tailwind CSS"
+      ]
+    },
+    {
+      "label": "Dados",
+      "items": [
+        "PostgreSQL",
+        "Redis",
+        "RabbitMQ"
+      ]
+    },
+    {
+      "label": "DevOps e cloud",
+      "items": [
+        "Docker",
+        "AWS",
+        "GitHub Actions"
+      ]
+    },
+    {
+      "label": "Práticas",
+      "items": [
+        "TDD",
+        "Code review",
+        "CI/CD",
+        "Agile/Scrum"
+      ]
+    }
   ],
   "experience": [
     {
@@ -26,7 +79,9 @@
         "Desenvolvo backends em ASP.NET (.NET 10) e front-ends em Next.js para novas aplicações, organizadas em microsserviços.",
         "Mantenho e atualizo cinco projetos legados.",
         "Criei um template full-stack (backend e front-end) para iniciar novos projetos."
-      ]
+      ],
+      "start": "2026-01",
+      "end": null
     },
     {
       "role": "Programador full-stack",
@@ -37,7 +92,9 @@
         "Desenvolvi componentes reutilizáveis em Svelte para plataformas e ferramentas internas.",
         "Construí uma plataforma interna de gestão, teste e desenvolvimento de jogos de casino.",
         "Migrei três sistemas legados para ASP.NET 9 e Docker."
-      ]
+      ],
+      "start": "2025-05",
+      "end": "2025-11"
     },
     {
       "role": "Programador de BI (estágio)",
@@ -46,12 +103,16 @@
       "period": "jun. 2024 – dez. 2024",
       "points": [
         "Desenvolvi fluxos ETL e otimizei fórmulas DAX para reduzir os tempos de carregamento dos relatórios."
-      ]
+      ],
+      "start": "2024-06",
+      "end": "2024-12"
     }
   ],
   "education": {
     "degree": "Licenciatura em Engenharia Informática",
     "school": "Universidade Portucalense",
-    "period": "2021 – 2024"
+    "period": "2021 – 2024",
+    "start": "2021",
+    "end": "2024"
   }
 }

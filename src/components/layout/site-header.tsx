@@ -26,9 +26,8 @@ export async function SiteHeader({ controls }: { controls?: ReactNode }) {
   })).filter((group) => group.links.length > 0);
 
   return (
-    <header className="h-20 md:h-24">
-      <div>
-        <CardNav
+    <header className="proof relative z-[var(--z-sticky-nav)]">
+      <CardNav
           brand={<BrandLink name={profile.name} label={t("home")} />}
           items={items}
           controls={controls}
@@ -36,7 +35,6 @@ export async function SiteHeader({ controls }: { controls?: ReactNode }) {
           openLabel={t("openMenu")}
           closeLabel={t("closeMenu")}
         />
-      </div>
     </header>
   );
 }

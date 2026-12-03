@@ -4,8 +4,8 @@ import { ThemeProvider, useTheme } from "next-themes";
 import { useEffect } from "react";
 
 const THEME_COLORS = {
-  light: "#E6EDF3",
-  dark: "#0A0F14",
+  light: "#F3F7F8",
+  dark: "#0D1416",
 } as const;
 
 function ThemeColorMeta() {

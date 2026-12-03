@@ -1,6 +1,6 @@
-import { ArrowUpRight, Mail, MapPin } from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { ViewTransition } from "react";
 
 import { ContactForm } from "@/components/contact/contact-form";
 import { PageHeader } from "@/components/layout/page-header";
@@ -24,24 +24,26 @@ export default async function ContactPage() {
   const work = await getTranslations("Work");
 
   return (
-    <div className="site-container py-10 sm:py-16">
-      <PageHeader eyebrow="~/contact" title={t("title")} intro={t("intro")} />
+    <ViewTransition enter="page" exit="page" default="none">
+    <div>
+      <PageHeader title={t("title")} intro={t("intro")} />
 
-      <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-16">
-        <div className="rounded-xl border border-border bg-card/70 p-5 backdrop-blur-sm sm:p-8">
+      <div className="site-container grid gap-x-[var(--gap-columns)] gap-y-20 pb-24 lg:grid-cols-12 lg:pb-36">
+        <div className="min-w-0 lg:col-span-7">
           <ContactForm email={profile.email} />
         </div>
 
-        <aside className="h-fit space-y-6">
-          <p className="font-mono text-sm text-phosphor">{t("direct")}</p>
-          <ul className="space-y-1">
+        <aside aria-labelledby="contact-direct" className="min-w-0 lg:col-span-4 lg:col-start-9">
+          <p id="contact-direct" className="text-sm font-medium text-muted">
+            {t("direct")}
+          </p>
+          <ul className="set mt-3">
             <li>
               <a
                 href={`mailto:${profile.email}`}
-                className="group inline-flex min-h-11 max-w-full items-center gap-3 text-foreground transition-colors duration-200 hover:text-phosphor"
+                className="link flex min-h-14 items-center break-all text-ink"
               >
-                <Mail aria-hidden="true" className="size-4 shrink-0 text-muted-foreground group-hover:text-phosphor" />
-                <span className="break-all">{profile.email}</span>
+                {profile.email}
               </a>
             </li>
             {socials.map((social) => (
@@ -50,21 +52,18 @@ export default async function ContactPage() {
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex min-h-11 items-center gap-3 text-foreground transition-colors duration-200 hover:text-phosphor"
+                  className="link flex min-h-14 items-center text-ink"
                 >
-                  <ArrowUpRight aria-hidden="true" className="size-4 shrink-0 text-muted-foreground group-hover:text-phosphor" />
                   <span translate="no">{social.label}</span>
                   <span className="sr-only">{work("opensInNewTab")}</span>
                 </a>
               </li>
             ))}
-            <li className="inline-flex min-h-11 items-center gap-3 text-foreground/90">
-              <MapPin aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
-              {profile.location}
-            </li>
+            <li className="flex min-h-14 items-center text-ink-2">{profile.location}</li>
           </ul>
         </aside>
       </div>
     </div>
+    </ViewTransition>
   );
 }

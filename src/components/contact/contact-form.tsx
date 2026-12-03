@@ -1,6 +1,6 @@
 "use client";
 
-import { CheckCircle2, CircleAlert, LoaderCircle, Send } from "lucide-react";
+import { CircleAlert, LoaderCircle } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useActionState, useEffect, useRef, useState, type FormEvent } from "react";
 
@@ -63,7 +63,7 @@ export function ContactForm({ email }: { email: string }) {
       onSubmit={handleSubmit}
       noValidate
       aria-busy={pending}
-      className="space-y-5"
+      className="space-y-6"
     >
       <Field
         field="name"
@@ -125,23 +125,14 @@ export function ContactForm({ email }: { email: string }) {
         <input id="contact-company" name="company" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <div className="flex flex-col gap-4 pt-1 sm:flex-row sm:items-center">
-        <Button
-          type="submit"
-          size="lg"
-          disabled={pending}
-          className="h-11 rounded-md px-5 sm:min-w-44"
-        >
-          {pending ? (
-            <LoaderCircle aria-hidden="true" className="animate-spin" />
-          ) : (
-            <Send aria-hidden="true" />
-          )}
+      <div className="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center sm:gap-8">
+        <Button type="submit" disabled={pending} className="sm:min-w-44">
+          {pending ? <LoaderCircle aria-hidden="true" className="keep-motion animate-spin" /> : null}
           {pending ? t("sending") : t("send")}
         </Button>
         <a
           href={`mailto:${email}`}
-          className="inline-flex min-h-11 items-center text-sm text-muted-foreground underline-offset-4 transition-colors duration-200 hover:text-phosphor hover:underline"
+          className="link inline-flex min-h-11 items-center text-sm text-ink-2"
         >
           {t("orEmail")}
         </a>
@@ -155,14 +146,13 @@ export function ContactForm({ email }: { email: string }) {
         className="outline-none"
       >
         {showStatus && state.status === "success" ? (
-          <p className="flex items-start gap-2.5 rounded-lg border border-phosphor/40 bg-phosphor/10 px-4 py-3 text-sm text-foreground">
-            <CheckCircle2 aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-phosphor" />
+          <p className="border-l-2 border-success py-1 pl-4 text-ink">
             {t("success")}
           </p>
         ) : null}
         {showStatus && state.status === "error" ? (
-          <p className="flex items-start gap-2.5 rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-foreground">
-            <CircleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-destructive" />
+          <p className="flex items-start gap-2.5 border-l-2 border-error py-1 pl-4 text-ink">
+            <CircleAlert aria-hidden="true" className="mt-1 size-4 shrink-0 text-error" />
             {t(`errors.${state.code ?? "failed"}`)}
           </p>
         ) : null}
@@ -199,9 +189,10 @@ function Field({
 
   return (
     <div className="space-y-2">
-      <label htmlFor={id} className="block text-sm font-medium text-foreground">
+      <label htmlFor={id} className="block text-sm font-medium text-ink">
         {label}
       </label>
+      <div className="crop crop-sm crop-focus">
       {children({
         id,
         name: field,
@@ -210,12 +201,13 @@ function Field({
         "aria-describedby": error ? errorId : undefined,
         onInput,
         className: cn(
-          "block w-full rounded-md border bg-background/70 px-3.5 py-2.5 text-base text-foreground transition-[border-color,box-shadow] duration-200 placeholder:text-muted-foreground focus-visible:border-phosphor focus-visible:ring-3 focus-visible:ring-phosphor/20 focus-visible:outline-none sm:text-sm",
-          error ? "border-destructive" : "border-input",
+          "block min-h-12 w-full rounded-[var(--radius-card)] border bg-paper-hi px-4 py-3 text-base text-ink transition-[border-color,background-color] duration-[var(--dur-short)] ease-out placeholder:text-muted hover:border-ink-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-50",
+          error ? "border-error" : "border-muted",
         ),
       })}
+      </div>
       {error ? (
-        <p id={errorId} className="flex items-center gap-1.5 text-sm text-destructive">
+        <p id={errorId} className="flex items-center gap-1.5 text-sm text-error">
           <CircleAlert aria-hidden="true" className="size-3.5 shrink-0" />
           {error}
         </p>

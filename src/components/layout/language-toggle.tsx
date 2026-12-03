@@ -19,7 +19,7 @@ export function LanguageToggle() {
 
   const nextLocale: Locale = locale === "pt-PT" ? "en-EN" : "pt-PT";
   const label = nextLocale === "en-EN" ? t("switchToEn") : t("switchToPt");
-  const short = nextLocale === "en-EN" ? "EN" : "PT";
+  const short = nextLocale === "en-EN" ? "en" : "pt";
 
   function switchLocale() {
     setLocaleCookie(nextLocale);
@@ -36,11 +36,11 @@ export function LanguageToggle() {
       aria-label={label}
       title={label}
       className={cn(
-        "locale-toggle inline-flex size-11 items-center justify-center rounded-md font-mono text-xs tracking-wide text-foreground transition-[color,opacity] duration-200 hover:text-phosphor",
+        "inline-flex size-11 items-center justify-center rounded-[var(--radius-control)] text-sm font-medium text-ink-2 transition-[color,background-color,opacity] duration-[var(--dur-short)] ease-out hover:bg-paper-2 hover:text-ink disabled:cursor-not-allowed",
         pending && "opacity-60",
       )}
     >
-      <span className="locale-toggle-label">{short}</span>
+      <span lang={nextLocale === "en-EN" ? "en" : "pt"}>{short}</span>
     </button>
   );
 }

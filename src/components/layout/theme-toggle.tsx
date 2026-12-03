@@ -29,9 +29,9 @@ export function ThemeToggle() {
       onClick={() => setTheme(isLight ? "dark" : "light")}
       aria-label={label}
       title={label}
-      className="theme-toggle inline-flex size-11 items-center justify-center rounded-md text-foreground transition-colors duration-200 hover:text-phosphor"
+      className="inline-flex size-11 items-center justify-center rounded-[var(--radius-control)] text-ink-2 transition-colors duration-[var(--dur-short)] ease-out hover:bg-paper-2 hover:text-ink"
     >
-      <Icon aria-hidden="true" className="theme-toggle-icon size-4" strokeWidth={1.75} />
+      <Icon aria-hidden="true" className="size-4" strokeWidth={1.5} />
     </button>
   );
 }
