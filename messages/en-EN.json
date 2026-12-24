@@ -1,64 +1,61 @@
 {
   "Meta": {
-    "aboutDescription": "Experience, skills and how I work as a backend-leaning full-stack developer.",
     "contactDescription": "Get in touch about a role, a project or a question.",
-    "workDescription": "Selected open-source projects: .NET backends, APIs and Next.js applications.",
     "projectFallback": "Project",
     "notFound": "Page not found"
   },
   "Nav": {
-    "groups": {
-      "explore": "Explore",
-      "work": "Work",
-      "connect": "Connect"
-    },
     "primary": "Main navigation",
     "skip": "Skip to content",
-    "openMenu": "Open menu",
-    "closeMenu": "Close menu",
-    "home": "Ricardo Soares, home page"
+    "home": "Ricardo Soares, back to the start",
+    "contact": "Contact",
+    "github": "GitHub",
+    "opensInNewTab": "(opens in a new tab)"
   },
-  "Hero": {
-    "viewWork": "View projects",
-    "contact": "Get in touch",
-    "trace": "Trace a request"
+  "Journey": {
+    "hint": "Scroll to explore",
+    "projects": "Things I’ve built.",
+    "projectsIntro": "A selection of systems, platforms and applications developed through curiosity and engineering.",
+    "experience": "The journey so far."
   },
-  "Home": {
-    "selectedWork": "Selected projects",
-    "selectedWorkIntro": "Open-source work I use as a foundation for real applications.",
-    "allProjects": "All projects",
-    "about": "About",
-    "readMore": "More about me",
-    "howIBuild": "How I build",
-    "principles": [
-      "Easy to read.",
-      "Easy to test.",
-      "Easy to run."
-    ]
+  "Technologies": {
+    "title": "The tools behind the systems.",
+    "hint": "Select a technology to see where I have used it.",
+    "used": "{technology} is used in {places}.",
+    "unused": "{technology} is part of my toolkit.",
+    "groups": {
+      "languages": "Languages",
+      "backend": "Backend",
+      "frontend": "Frontend",
+      "data": "Data and messaging",
+      "cloud": "Cloud and infrastructure",
+      "quality": "Quality"
+    }
   },
-  "About": {
-    "title": "About",
-    "experience": "Experience",
-    "skills": "Skills",
-    "education": "Education",
-    "contact": "Get in touch",
-    "resume": "Download CV (PDF)",
-    "timeline": "Timeline, 2021 to today"
+  "Project": {
+    "repo": "View on GitHub",
+    "live": "Visit the website",
+    "details": "How it is built",
+    "back": "All projects",
+    "overview": "Overview",
+    "highlights": "Highlights",
+    "architecture": "How it is built",
+    "stack": "Stack"
   },
   "Contact": {
-    "title": "Contact",
-    "intro": "Have a role, a project or a question? Send a message and I will reply as soon as possible.",
+    "title": "Let’s create something meaningful.",
+    "intro": "Have a project in mind, an opportunity or an interesting idea? I’d be happy to hear from you.",
     "name": "Name",
     "email": "Email",
     "message": "Message",
-    "namePlaceholder": "Your name",
-    "emailPlaceholder": "you@example.com",
-    "messagePlaceholder": "How can I help?",
     "send": "Send message",
     "sending": "Sending…",
-    "success": "Your message has been sent. I will reply soon.",
-    "orEmail": "Prefer email? Write to me directly",
-    "direct": "Or reach me at",
+    "success": "Thank you! Your message has been sent. I will get back to you soon.",
+    "orEmail": "Or write to me directly",
+    "location": "Location",
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "page": "Contact",
     "errors": {
       "nameRequired": "Please enter your name.",
       "nameTooLong": "The name must be 100 characters or fewer.",
@@ -68,44 +65,18 @@
       "invalid": "Please correct the highlighted fields.",
       "failed": "The message could not be sent. Please try again in a moment or send an email directly.",
       "unavailable": "The contact form is temporarily unavailable. Please send an email directly."
-    },
-    "copy": "Copy address",
-    "copied": "Copied",
-    "closeTitle": "Have a role or a system in mind?"
-  },
-  "Work": {
-    "title": "Projects",
-    "intro": "Selected open-source projects. Each one is a foundation I use to start real applications, built with the same care as production code.",
-    "live": "Live site",
-    "repo": "View on GitHub",
-    "back": "All projects",
-    "details": "View project",
-    "highlights": "Highlights",
-    "overview": "Overview",
-    "kind": "Type",
-    "year": "Year",
-    "architecture": "How it is built",
-    "stack": "Stack",
-    "opensInNewTab": "(opens in a new tab)",
-    "schematicOf": "How {title} fits together"
+    }
   },
   "NotFound": {
     "title": "Page not found",
-    "body": "This page does not exist or has moved. Go back to the home page or browse the projects.",
-    "home": "Home page",
-    "work": "Projects"
+    "body": "There is nothing at this address. The rest of the galaxy is still where you left it.",
+    "home": "Home page"
   },
   "Footer": {
-    "built": "Designed and built with Next.js.",
+    "resume": "Curriculum vitae (PDF)",
     "source": "Source code"
   },
-  "Theme": {
-    "label": "Colour theme",
-    "toLight": "Switch to light theme",
-    "toDark": "Switch to dark theme"
-  },
   "Locale": {
-    "switchToEn": "Switch to English",
-    "switchToPt": "Switch to Portuguese"
+    "switch": "Português"
   }
 }

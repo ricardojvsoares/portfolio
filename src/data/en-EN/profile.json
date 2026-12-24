@@ -1,118 +1,61 @@
 {
   "name": "Ricardo Soares",
-  "role": "Full-stack developer",
+  "role": "Backend-leaning Full-Stack Developer",
+  "statement": "Building the systems behind the experience.",
+  "intro": "I build APIs, distributed services and modern web applications.",
   "headline": "Backend-leaning full-stack developer building APIs, distributed services and the web apps on top of them.",
-  "bio": "I build web platforms and REST APIs with ASP.NET and TypeScript, and I am comfortable owning a feature end to end, from database design to deployment. My focus is clean architecture and a good developer experience: code that is easy to read, easy to test and easy to run.\n\nI currently work with .NET, Next.js and PostgreSQL, and I am looking for a role with greater technical ownership and the chance to mentor other developers.",
-  "shortBio": "I build web products end to end, from the database and the API to the interface. Most of my work happens on the backend, with .NET, PostgreSQL and message-driven services.",
   "location": "Aveiro, Portugal",
   "email": "geral.ricardosoares@gmail.com",
   "resumeUrl": "/CV_Ricardo_Soares_EN.pdf",
-  "focus": [
-    "C# / .NET",
-    "TypeScript",
-    "Next.js",
-    "PostgreSQL",
-    "RabbitMQ",
-    "Docker"
-  ],
-  "skills": [
-    {
-      "label": "Languages",
-      "items": [
-        "TypeScript",
-        "JavaScript",
-        "C#",
-        "SQL"
-      ]
-    },
-    {
-      "label": "Backend",
-      "items": [
-        ".NET",
-        "Node.js",
-        "Express",
-        "REST"
-      ]
-    },
-    {
-      "label": "Front end",
-      "items": [
-        "React",
-        "Next.js",
-        "HTML/CSS",
-        "Tailwind CSS"
-      ]
-    },
-    {
-      "label": "Data",
-      "items": [
-        "PostgreSQL",
-        "Redis",
-        "RabbitMQ"
-      ]
-    },
-    {
-      "label": "DevOps & cloud",
-      "items": [
-        "Docker",
-        "AWS",
-        "GitHub Actions"
-      ]
-    },
-    {
-      "label": "Practices",
-      "items": [
-        "TDD",
-        "Code review",
-        "CI/CD",
-        "Agile/Scrum"
-      ]
-    }
-  ],
+  "about": {
+    "title": "Good software should feel simple.",
+    "paragraphs": [
+      "I’m a backend-leaning full-stack developer who enjoys working across the entire application lifecycle — from database design and APIs to modern web interfaces.",
+      "My approach is grounded in clean architecture, maintainability and developer experience."
+    ],
+    "beliefsIntro": "I believe software should be:",
+    "beliefs": [
+      "Easy to read.",
+      "Easy to test.",
+      "Easy to run."
+    ],
+    "closing": "I’m interested in system architecture, technical ownership and opportunities to mentor other developers."
+  },
   "experience": [
     {
-      "role": "Full-stack developer",
-      "company": "Plex4It",
-      "place": "Ovar",
-      "period": "Jan 2026 – present",
-      "points": [
-        "Build ASP.NET (.NET 10) backends and Next.js front ends for new applications, structured as microservices.",
-        "Maintain and update five legacy projects.",
-        "Created a full-stack template (backend and front end) for starting new projects."
-      ],
-      "start": "2026-01",
-      "end": null
+      "id": "plex4it",
+      "organisation": "Plex4It",
+      "role": "Full-Stack Developer",
+      "period": "January 2026 – Present",
+      "summary": "Main developer of the company’s primary project: two tools built as 8+ ASP.NET Core microservices with Next.js front ends. I built the full-stack template that cut new-project setup from days to a couple of hours, and I review code, mentor and develop on other projects."
     },
     {
-      "role": "Full-stack developer",
-      "company": "Odds:Gate",
-      "place": "Porto",
-      "period": "May 2025 – Nov 2025",
-      "points": [
-        "Built reusable Svelte components for internal platforms and tools.",
-        "Built an internal platform for managing, testing and developing casino games.",
-        "Migrated three legacy systems to ASP.NET 9 and Docker."
-      ],
-      "start": "2025-05",
-      "end": "2025-11"
+      "id": "oddsgate",
+      "organisation": "Oddsgate",
+      "role": "Front-End & Game Developer (Intern)",
+      "period": "May 2025 – November 2025",
+      "summary": "Developed 10+ reusable Svelte and TypeScript components and games for casino platforms, and the front end of an internal platform for managing, testing and developing casino games. Added Pixi.js animations to browser games."
     },
     {
-      "role": "BI developer (internship)",
-      "company": "Sunviauto",
-      "place": "Gaia",
-      "period": "Jun 2024 – Dec 2024",
-      "points": [
-        "Developed ETL workflows and optimised DAX formulas to reduce report load times."
-      ],
-      "start": "2024-06",
-      "end": "2024-12"
+      "id": "sunviauto",
+      "organisation": "Sunviauto",
+      "role": "BI Developer (Intern)",
+      "period": "June 2024 – December 2024",
+      "summary": "Built 60+ Power BI dashboards for production, finance and logistics. Brought SQL Server, Excel and other sources into one data warehouse, and reworked ETL and DAX to cut dashboard load time by 62%."
     }
   ],
-  "education": {
-    "degree": "BSc in Computer Engineering",
-    "school": "Universidade Portucalense",
-    "period": "2021 – 2024",
-    "start": "2021",
-    "end": "2024"
-  }
+  "education": [
+    {
+      "id": "aveiro",
+      "organisation": "Universidade de Aveiro",
+      "role": "MSc in Digital Game Development (in progress)",
+      "period": "2025 – Present"
+    },
+    {
+      "id": "portucalense",
+      "organisation": "Universidade Portucalense",
+      "role": "BSc in Computer Engineering",
+      "period": "2021 – 2024"
+    }
+  ]
 }

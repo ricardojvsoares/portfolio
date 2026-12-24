@@ -1,69 +1,59 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { ViewTransition } from "react";
 
 import { ContactForm } from "@/components/contact/contact-form";
-import { PageHeader } from "@/components/layout/page-header";
-import { getProfile, getSocials } from "@/lib/content";
+import { getProfile, getSocial } from "@/lib/content";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Contact");
   const meta = await getTranslations("Meta");
   return {
-    title: t("title"),
+    title: t("page"),
     description: meta("contactDescription"),
     alternates: { canonical: "/contact" },
-    openGraph: { title: t("title"), description: meta("contactDescription"), url: "/contact" },
+    openGraph: { title: t("page"), description: meta("contactDescription"), url: "/contact" },
   };
 }
 
 export default async function ContactPage() {
   const profile = await getProfile();
-  const socials = (await getSocials()).filter((social) => social.external);
+  const socials = [await getSocial("github"), await getSocial("linkedin")];
   const t = await getTranslations("Contact");
-  const work = await getTranslations("Work");
+  const nav = await getTranslations("Nav");
+  const row = "flex min-h-11 items-center";
 
   return (
-    <ViewTransition enter="page" exit="page" default="none">
-    <div>
-      <PageHeader title={t("title")} intro={t("intro")} />
-
-      <div className="site-container grid gap-x-[var(--gap-columns)] gap-y-20 pb-24 lg:grid-cols-12 lg:pb-36">
-        <div className="min-w-0 lg:col-span-7">
-          <ContactForm email={profile.email} />
-        </div>
-
-        <aside aria-labelledby="contact-direct" className="min-w-0 lg:col-span-4 lg:col-start-9">
-          <p id="contact-direct" className="text-sm font-medium text-muted">
-            {t("direct")}
-          </p>
-          <ul className="set mt-3">
-            <li>
-              <a
-                href={`mailto:${profile.email}`}
-                className="link flex min-h-14 items-center break-all text-ink"
-              >
+    <div className="curtain mt-[26svh] flex-1 pt-10 pb-8 wide:mt-0 wide:pt-[17svh]">
+      <div className="site-container grid gap-14 wide:grid-cols-2 wide:gap-[7vw]">
+        <div>
+          <h1 className="type-title max-w-[14ch]">{t("title")}</h1>
+          <p className="type-lead mt-6 max-w-[28rem] text-muted-foreground">{t("intro")}</p>
+          <dl className="mt-9 grid max-w-[30rem] grid-cols-[6rem_minmax(0,1fr)] text-[1.0625rem]">
+            <dt className={`${row} text-[0.9375rem] text-muted-foreground`}>{t("email")}</dt>
+            <dd className={row}>
+              <a href={`mailto:${profile.email}`} className="link-line break-all">
                 {profile.email}
               </a>
-            </li>
+            </dd>
             {socials.map((social) => (
-              <li key={social.id}>
-                <a
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="link flex min-h-14 items-center text-ink"
-                >
-                  <span translate="no">{social.label}</span>
-                  <span className="sr-only">{work("opensInNewTab")}</span>
-                </a>
-              </li>
+              <div key={social.id} className="contents">
+                <dt translate="no" className={`${row} text-[0.9375rem] text-muted-foreground`}>
+                  {social.label}
+                </dt>
+                <dd className={row}>
+                  <a href={social.href} target="_blank" rel="noopener noreferrer" className="link-line break-all">
+                    {social.href.replace(/^https:\/\/(www\.)?/, "")}
+                    <span className="sr-only"> {nav("opensInNewTab")}</span>
+                  </a>
+                </dd>
+              </div>
             ))}
-            <li className="flex min-h-14 items-center text-ink-2">{profile.location}</li>
-          </ul>
-        </aside>
+            <dt className={`${row} text-[0.9375rem] text-muted-foreground`}>{t("location")}</dt>
+            <dd className={row}>{profile.location}.</dd>
+          </dl>
+        </div>
+        <ContactForm email={profile.email} />
       </div>
     </div>
-    </ViewTransition>
   );
 }

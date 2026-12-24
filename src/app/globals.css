@@ -1,596 +1,263 @@
-/* Hallmark · shape: Index-First · genre: editorial · theme: Studio (deal 1/3, seed portfolio-backend-leaning-full-stack-developer-ca11·adf18e7d·2026-12-03·r0) · redesign: full · job: hire · modes: light+dark
- * hero: Stage (/), Banner (/projects, /about, /contact, /projects/[slug]) · nav: edge-aligned, the wordmark and three links with the two toggles · footer: an ink band, the email set large with copy and contact actions, a colophon line under it · imagery: none, the system drawn as a construction sheet · signature: every project drawn as a schematic from its own write-up; the hero traces a request through the Distributed .NET Backend, hover or focus reads each box out
- * axes: light/roman-serif/warm · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H5 E4 S4 R5 V4 · weakest: P, a developer portfolio is a known shape; the argument is that the systems are the work, so the hero shows one system's layers instead of a terminal or a portrait */
-/* Hallmark · dropped the WebGL fibre background, the drawn terminal window, the status dot, the blinking caret and the ~/ eyebrows · Floor 11, 10, 54 and the theme's proof ground name them */
-/* Hallmark · dropped {githubUrl}, onClick={closeMenu}, onClick={isExpanded ? closeMenu : openMenu} · the GitHub URL lives in the footer and the menu; the GSAP card menu became an edge-aligned bar with its own open and close */
-/*
- * Hallmark · folded Education into the experience record as its last row · one row did not hold a section
- * waive 77 (section count): a thin prompt with three projects; a redesign adds no section the site did not have
- * waive 44c (/projects, /about, /contact, /projects/[slug]): Banner posture, the content starts above the fold by design
- * waive 77, 58 (/projects/[slug], /about): long-form reading, the overview and bio are prose set at 65ch
- * waive 79 (/projects, /about, /contact, /projects/[slug]): Banner headers, the work starts on the first screen below them
- * waive 59: the gaps of 0 are paper changes (the paper-2 band, the ink band), which part the sections themselves
- * waive 23 (.band ::selection): a text selection tint, not a fill
- * waive 49b (the email address, the project title at 320px): an address and a proper name cannot shorten, two lines at most */
 @import "tailwindcss";
-@import "./tokens.css";
-@import "./base.css" layer(base);
+@import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));
 
+/* The words sit beside the landmark. Mirrors WIDE in src/lib/universe/journey.ts. */
+@custom-variant wide {
+  @media (min-aspect-ratio: 6/5) and (min-width: 40rem) {
+    @slot;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-muted: var(--surface);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-faint: var(--faint);
+  --color-celestial: var(--celestial);
+  --color-primary: var(--foreground);
+  --color-primary-foreground: var(--background);
+  --color-secondary: var(--surface);
+  --color-secondary-foreground: var(--foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--celestial);
+  --font-sans: var(--font-sans);
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
+}
+
+:root {
+  color-scheme: dark;
+
+  --background: #050507;
+  --surface: #101014;
+  --foreground: #f5f5f7;
+  --muted-foreground: #a1a1a8;
+  --faint: #77777f;
+  --celestial: #a8c7fa;
+  --destructive: #f4a199;
+  --border: rgb(255 255 255 / 12%);
+  --input: rgb(255 255 255 / 40%);
+  --radius: 0.5rem;
+}
+
+@utility site-container {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 112rem;
+  padding-inline: clamp(1.25rem, 5vw, 5rem);
+}
+
+@utility type-display {
+  font-size: clamp(2.625rem, 1.2rem + 3.6vw, 4.75rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.036em;
+  text-wrap: balance;
+}
+
+@utility type-title {
+  font-size: clamp(2.25rem, 1.35rem + 2.3vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.032em;
+  text-wrap: balance;
+}
+
+@utility type-name {
+  font-size: clamp(1.875rem, 1.35rem + 1.45vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+
+@utility type-lead {
+  font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+@utility link-line {
+  text-decoration-line: underline;
+  text-decoration-color: rgb(255 255 255 / 32%);
+  text-underline-offset: 0.35em;
+  transition-property: color, text-decoration-color;
+  transition-duration: 200ms;
+
+  &:hover {
+    color: var(--celestial);
+    text-decoration-color: currentColor;
+  }
+}
+
 @layer base {
+  * {
+    @apply border-border;
+  }
+
   html {
-    scroll-behavior: smooth;
+    @apply bg-background font-sans text-foreground antialiased;
+    font-optical-sizing: auto;
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
   }
 
-  body {
-    font-optical-sizing: auto;
+  p {
+    text-wrap: pretty;
   }
 
-  * {
-    border-color: var(--color-rule);
-  }
-
-  h1,
-  h2,
-  h3 {
-    color: var(--color-ink);
-    font-optical-sizing: auto;
+  :focus-visible {
+    outline: 2px solid var(--celestial);
+    outline-offset: 4px;
+    border-radius: 2px;
   }
 
   ::selection {
-    background: color-mix(in oklab, var(--color-accent) 28%, transparent);
+    background: color-mix(in oklab, var(--celestial) 35%, transparent);
   }
 }
 
 @layer components {
-  /* One container for every section: 1312px of content at 1440, gutters grow past it. */
-  .site-container {
-    width: 100%;
-    max-width: var(--container);
-    margin-inline: auto;
-    padding-inline: var(--gutter);
+  /* Keeps the bar readable once something scrolls underneath. Invisible at the top of the page. The steps follow a curve, so no edge shows. */
+  .veil {
+    background: linear-gradient(
+      rgb(5 5 7 / 86%),
+      rgb(5 5 7 / 78%) 28%,
+      rgb(5 5 7 / 56%) 50%,
+      rgb(5 5 7 / 26%) 72%,
+      rgb(5 5 7 / 7%) 89%,
+      transparent
+    );
   }
 
-  /* The proof ground: an ink dot grid under a fine grain, faded out before the next section. */
-  .proof {
-    position: relative;
-    isolation: isolate;
-  }
+  /* On portrait screens long pages scroll over the galaxy like a curtain. */
+  .curtain {
+    background: linear-gradient(rgb(5 5 7 / 0%), var(--background) 6rem);
 
-  .proof::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background-image: var(--grain), radial-gradient(circle at 1px 1px, var(--color-dot) 1px, transparent 1.4px);
-    background-size: 160px 160px, 24px 24px;
-  }
-
-  .proof-fade::before {
-    mask-image: linear-gradient(to bottom, var(--color-ink) 55%, transparent);
-  }
-
-  .proof-rise::before {
-    mask-image: linear-gradient(to top, var(--color-ink) 55%, transparent);
-  }
-
-  /* Crop marks: eight 1px ticks set off the corners of a printed piece. */
-  .crop {
-    position: relative;
-    --crop-l: 10px;
-    --crop-o: 14px;
-  }
-
-  .crop::after {
-    --crop-m: linear-gradient(var(--color-mark), var(--color-mark));
-    content: "";
-    position: absolute;
-    inset: calc(-1 * var(--crop-o));
-    pointer-events: none;
-    background:
-      var(--crop-m) 0 var(--crop-o) / var(--crop-l) 1px no-repeat,
-      var(--crop-m) var(--crop-o) 0 / 1px var(--crop-l) no-repeat,
-      var(--crop-m) 100% var(--crop-o) / var(--crop-l) 1px no-repeat,
-      var(--crop-m) calc(100% - var(--crop-o)) 0 / 1px var(--crop-l) no-repeat,
-      var(--crop-m) 0 calc(100% - var(--crop-o)) / var(--crop-l) 1px no-repeat,
-      var(--crop-m) var(--crop-o) 100% / 1px var(--crop-l) no-repeat,
-      var(--crop-m) 100% calc(100% - var(--crop-o)) / var(--crop-l) 1px no-repeat,
-      var(--crop-m) calc(100% - var(--crop-o)) 100% / 1px var(--crop-l) no-repeat;
-  }
-
-  .crop-sm {
-    --crop-l: 6px;
-    --crop-o: 8px;
-  }
-
-  /* A field shows its crop marks only while it has focus. */
-  .crop-focus::after {
-    opacity: 0;
-  }
-
-  .crop-focus:focus-within::after {
-    opacity: 1;
-  }
-
-  /* The printed sheet: paper-hi, crop-marked, lit from the top left. */
-  .sheet {
-    background: var(--color-paper-hi);
-    box-shadow: var(--shadow-sheet);
-    border-radius: var(--radius-card);
-  }
-
-  /* A set opens on an ink rule; its rows part on hairlines. */
-  .set {
-    border-top: var(--rule-hair) solid var(--color-ink);
-  }
-
-  .set > * {
-    border-bottom: var(--rule-hair) solid var(--color-rule);
-  }
-
-  /* Orange construction guides, drawn in once along their length. */
-  .guide-x {
-    display: block;
-    height: 0;
-    border-bottom: var(--rule-hair) solid var(--color-accent);
-    transform-origin: left center;
-    animation: guide-x var(--dur-long) var(--ease-out) both;
-    animation-delay: calc(var(--i, 0) * 45ms + 150ms);
-  }
-
-  .guide-y {
-    display: block;
-    width: var(--rule-hair);
-    background: var(--color-accent);
-    transform-origin: center top;
-    animation: guide-y 700ms var(--ease-out) both;
-  }
-
-  /* An inline link: orange underline on hover, the theme's one link signal. */
-  .link {
-    text-decoration-line: underline;
-    text-decoration-color: var(--color-rule);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.2em;
-    transition-property: text-decoration-color, color;
-    transition-duration: var(--dur-short);
-    transition-timing-function: var(--ease-out);
-  }
-
-  .link:hover {
-    text-decoration-color: var(--color-accent);
-  }
-
-  .link[aria-current="page"] {
-    text-decoration-color: var(--color-accent);
-    color: var(--color-ink);
-  }
-
-  /* ---- The inverse band ------------------------------------------------------- */
-  .band {
-    background: var(--color-band);
-    color: var(--color-band-ink);
-    --color-mark: color-mix(in oklab, var(--color-band-ink) 60%, transparent);
-  }
-
-  .band ::selection {
-    background: color-mix(in oklab, var(--color-accent) 45%, transparent);
-    color: var(--color-band-ink);
-  }
-
-  .band-email {
-    text-decoration-line: underline;
-    text-decoration-color: transparent;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.12em;
-    transition: text-decoration-color var(--dur-short) var(--ease-out);
-  }
-
-  .band-email:hover {
-    text-decoration-color: var(--color-accent);
-  }
-
-  .band-button:hover {
-    background: color-mix(in oklab, var(--color-band-ink) 10%, transparent);
-  }
-
-  /* ---- Schematics ---------------------------------------------------------------- */
-  .schematic svg {
-    font-optical-sizing: auto;
-  }
-
-  .sch-edge {
-    fill: none;
-    stroke: var(--color-ink-2);
-    stroke-width: 1.25;
-    transition: stroke var(--dur-hover) var(--ease-out), opacity var(--dur-hover) var(--ease-out);
-  }
-
-  .sch-edge.is-async {
-    stroke-dasharray: 5 5;
-  }
-
-  .sch-arrow {
-    fill: var(--color-ink-2);
-  }
-
-  .has-active .sch-edge:not(.is-hot) {
-    opacity: 0.25;
-  }
-
-  .sch-edge.is-hot {
-    stroke: var(--color-ink);
-  }
-
-  .sch-node {
-    transition: opacity var(--dur-hover) var(--ease-out);
-  }
-
-  .sch-node.is-dim {
-    opacity: 0.4;
-  }
-
-  .sch-node[tabindex] {
-    cursor: default;
-  }
-
-  .sch-box {
-    fill: var(--color-paper-hi);
-    stroke: var(--color-ink);
-    stroke-width: 1;
-    transition: fill var(--dur-hover) var(--ease-out);
-  }
-
-  .sch-node.is-client .sch-box,
-  .sch-node.is-telemetry .sch-box {
-    stroke-dasharray: 4 3;
-  }
-
-  .sch-node[tabindex]:hover .sch-box,
-  .sch-node:focus-visible {
-    outline: 2px solid var(--color-focus);
-    outline-offset: 3px;
-  }
-
-  .sch-node[tabindex]:focus-visible .sch-box {
-    fill: var(--color-paper-2);
-  }
-
-  .sch-node:focus-visible {
-    outline: 2px solid var(--color-focus);
-    outline-offset: 3px;
-  }
-
-  .sch-node[tabindex]:focus-visible .sch-box {
-    stroke: var(--color-focus);
-    stroke-width: 2;
-  }
-
-  .sch-mark {
-    stroke: var(--color-ink);
-    stroke-width: 1;
-  }
-
-  .sch-fill {
-    fill: var(--color-ink);
-  }
-
-  .sch-label {
-    font-family: var(--font-display);
-    font-size: 17.5px;
-    letter-spacing: -0.01em;
-    fill: var(--color-ink);
-  }
-
-  .sch-sub {
-    font-family: var(--font-body);
-    font-size: 12.5px;
-    fill: var(--color-muted);
-  }
-
-  .sch-trace {
-    pointer-events: none;
-  }
-
-  .sch-trace-seg {
-    fill: none;
-    stroke: var(--color-accent);
-    stroke-width: 2.5;
-    stroke-linecap: square;
-    stroke-dasharray: 1;
-    stroke-dashoffset: 0;
-    animation: sch-draw 420ms var(--ease-in-out) var(--d, 0ms) both;
-  }
-
-  .sch-lit {
-    fill: var(--color-trace-fill);
-    stroke: var(--color-accent);
-    stroke-width: 1.5;
-    animation: sch-light var(--dur-short) var(--ease-out) var(--d, 0ms) both;
-  }
-
-  /* Hovering a project sheet swaps the animation name, which replays the trace. */
-  .sheet-hover:hover .sch-trace-seg {
-    animation-name: sch-draw-again;
-  }
-
-  .sheet-hover:hover .sch-lit {
-    animation-name: sch-light-again;
-  }
-
-  /* With scripts on, the trace waits until the drawing scrolls into view. */
-  .js .schematic:not([data-inview]) .sch-trace-seg {
-    animation: none;
-    stroke-dashoffset: 1;
-  }
-
-  .js .schematic:not([data-inview]) .sch-lit {
-    animation: none;
-    opacity: 0;
-  }
-
-  /* On a phone the drawing keeps a legible scale and scrolls sideways inside its sheet. */
-  .sch-scroll {
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scrollbar-width: thin;
-  }
-
-  @media (max-width: 40rem) {
-    .sch-scroll > svg {
-      min-width: 600px;
+    @media (min-aspect-ratio: 6/5) and (min-width: 40rem) {
+      background: none;
     }
   }
 
-  /* ---- Type in motion ----------------------------------------------------------- */
-  .rise-line {
-    display: block;
-    overflow: clip;
-    padding-bottom: 0.08em;
-    margin-bottom: -0.08em;
+  /* On wide screens the text of a project scrolls past the bright middle of the disc, so its side of the picture is dimmed. */
+  .curtain-side,
+  main:has(.curtain-side) + footer {
+    @media (min-aspect-ratio: 6/5) and (min-width: 40rem) {
+      background: linear-gradient(90deg, rgb(5 5 7 / 60%) 30%, rgb(5 5 7 / 42%) 50%, transparent 66%);
+    }
   }
 
-  .rise-char {
-    display: inline-block;
-    animation: rise-in 720ms var(--ease-out) both;
-    animation-delay: calc(var(--i, 0) * 28ms + 80ms);
+  /* The footer continues the curtain above it. */
+  main:has(.curtain) + footer {
+    @media not ((min-aspect-ratio: 6/5) and (min-width: 40rem)) {
+      background: var(--background);
+    }
   }
 
-  /* Scroll reveals: hidden only when scripts run, shown once in view. */
-  .js [data-reveal]:not([data-inview]) {
+  /* Dark from edge to edge and soft above and below, so a line of text stays readable over the list it floats on. */
+  .soft-band {
+    @media not ((min-aspect-ratio: 6/5) and (min-width: 40rem)) {
+      margin-inline: calc(-1 * clamp(1.25rem, 5vw, 5rem));
+      padding-inline: clamp(1.25rem, 5vw, 5rem);
+      background: linear-gradient(transparent, rgb(5 5 7 / 94%) 40%, rgb(5 5 7 / 94%) 60%, transparent);
+    }
+  }
+
+  main,
+  footer {
+    transition: opacity 450ms ease-out;
+  }
+
+  /* The words step aside while the camera flies to another part of the page. */
+  [data-travelling] :is(main, footer) {
     opacity: 0;
-    transform: translateY(18px);
-  }
-
-  [data-reveal] {
-    transition:
-      opacity 560ms var(--ease-out),
-      transform 560ms var(--ease-out);
-    transition-delay: calc(var(--i, 0) * 70ms);
-  }
-
-  /* ---- Press and lift ----------------------------------------------------------- */
-  .press {
-    transition-property: transform, color, background-color, text-decoration-color;
-    transition-duration: var(--dur-micro);
-    transition-timing-function: var(--ease-out);
-  }
-
-  .press:active {
-    transform: scale(0.97);
-  }
-
-  .sheet-hover .sheet {
-    transition:
-      transform var(--dur-short) var(--ease-out),
-      box-shadow var(--dur-short) var(--ease-out);
-  }
-
-  .sheet-hover:hover .sheet {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-sheet-lift);
-  }
-
-  /* An underline that draws from the left on hover. */
-  .draw-line {
-    background-image: linear-gradient(var(--color-accent), var(--color-accent));
-    background-position: 0 100%;
-    background-repeat: no-repeat;
-    background-size: 0% 1px;
-    transition: background-size var(--dur-short) var(--ease-out);
-  }
-
-  .draw-line:hover,
-  .group:hover .draw-line {
-    background-size: 100% 1px;
-  }
-
-  /* Timeline bars: dimension lines with end ticks, drawn from the left once in view. */
-  .tl-bar {
-    position: absolute;
-    top: 50%;
-    height: 16px;
-    translate: 0 -50%;
-    border-inline: 1px solid var(--color-ink);
-    transform-origin: left center;
-    transition: transform 640ms var(--ease-out);
-    transition-delay: calc(var(--i, 0) * 90ms + 120ms);
-  }
-
-  .tl-bar::before {
-    content: "";
-    position: absolute;
-    inset-inline: 0;
-    top: 50%;
-    height: 1px;
-    background: var(--color-ink);
-  }
-
-  .tl-bar.is-current {
-    border-right-color: transparent;
-    border-left-color: var(--color-accent);
-  }
-
-  .tl-bar.is-current::before {
-    height: 2px;
-    margin-top: -0.5px;
-    background: var(--color-accent);
-  }
-
-  .js .timeline:not([data-inview]) .tl-bar {
-    transform: scaleX(0);
-  }
-
-  /* The mobile menu: rows settle in one after another when it opens. */
-  .menu-row {
-    animation: menu-in 300ms var(--ease-out) both;
-    animation-delay: calc(var(--i, 0) * 35ms + 40ms);
-  }
-
-  /* Items in a running list, parted by commas instead of chips. */
-  .comma-list > li {
-    display: inline;
-  }
-
-  .comma-list > li:not(:last-child)::after {
-    content: ", ";
+    pointer-events: none;
+    transition-duration: 180ms;
   }
 }
 
-@keyframes sch-draw {
-  from {
-    stroke-dashoffset: 1;
-  }
-}
-
-@keyframes sch-draw-again {
-  from {
-    stroke-dashoffset: 1;
-  }
-}
-
-@keyframes sch-light {
+@keyframes appear {
   from {
     opacity: 0;
   }
 }
 
-@keyframes sch-light-again {
-  from {
+/* Lines of text fade in from below and dissolve before they reach the bar, or the landmark on portrait screens. */
+@keyframes pass {
+  entry 0% {
+    opacity: 0;
+  }
+  entry 100% {
+    opacity: 1;
+  }
+  exit 0% {
+    opacity: 1;
+  }
+  exit 100% {
     opacity: 0;
   }
 }
 
-@keyframes menu-in {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
+@supports (animation-timeline: view()) {
+  .veil {
+    animation: appear linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 6rem;
+  }
+
+  /* A project page opens with the bright disc behind the bar. */
+  body:has(.curtain-side) .veil {
+    animation: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (min-height: 30rem) {
+    .words > :not(.words-group, .words-keep),
+    .words-group > * {
+      animation: pass linear both;
+      animation-timeline: view(block 34% 0%);
+
+      @media (min-aspect-ratio: 6/5) and (min-width: 40rem) {
+        animation-timeline: view(block var(--words-end, 16%) 0%);
+      }
+    }
+
+    /* Never hide what has the keyboard's attention. */
+    .words > :focus-within,
+    .words-group > :focus-within {
+      animation: none;
+    }
   }
 }
 
-@keyframes rise-in {
-  from {
-    transform: translateY(105%);
-  }
+/* Without the live galaxy one picture stays behind the page. It dims after the first screen, and nothing needs room to fly. */
+[data-still] main [data-stop]:not([data-stop="origin"]) {
+  margin-top: 0;
+  background: rgb(5 5 7 / 74%);
 }
 
-/* Route changes: the old page steps back, the new one settles in. Drawings shared between the
-   index and a case study morph into place. */
-::view-transition-old(.page) {
-  animation: page-out 160ms var(--ease-out) both;
+[data-still] main [data-stop="projects"] {
+  background: linear-gradient(transparent, rgb(5 5 7 / 74%) 30svh);
 }
 
-::view-transition-new(.page) {
-  animation: page-in 320ms var(--ease-out) 60ms both;
-}
-
-::view-transition-group(.morph) {
-  animation-duration: 420ms;
-  animation-timing-function: var(--ease-in-out);
-}
-
-::view-transition-group(.nav-mark) {
-  animation-duration: 280ms;
-  animation-timing-function: var(--ease-out);
-}
-
-@keyframes page-out {
-  to {
-    opacity: 0;
-  }
-}
-
-@keyframes page-in {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-}
-
-@keyframes guide-x {
-  from {
-    transform: scaleX(0);
-  }
-}
-
-@keyframes guide-y {
-  from {
-    transform: scaleY(0);
-  }
+[data-still] main:has([data-stop]) + footer {
+  background: rgb(5 5 7 / 74%);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  .guide-x,
-  .guide-y {
-    animation: none;
-  }
-
-  .link {
-    transition: none;
-  }
-
-  .js .timeline:not([data-inview]) .tl-bar {
-    transform: none;
-  }
-
-  .rise-char,
-  .menu-row,
-  .sch-trace-seg,
-  .sch-lit {
-    animation: none;
-  }
-
-  .js .schematic:not([data-inview]) .sch-trace-seg {
-    stroke-dashoffset: 0;
-  }
-
-  .js .schematic:not([data-inview]) .sch-lit {
-    opacity: 1;
-  }
-
-  .js [data-reveal]:not([data-inview]) {
-    opacity: 1;
-    transform: none;
-  }
-
-  .sheet-hover:hover .sheet {
-    transform: none;
-  }
-
-  ::view-transition-old(*),
-  ::view-transition-new(*),
-  ::view-transition-group(*) {
-    animation-duration: 0s !important;
-    animation-delay: 0s !important;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
