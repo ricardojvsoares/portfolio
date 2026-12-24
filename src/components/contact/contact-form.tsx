@@ -1,8 +1,7 @@
 "use client";
 
-import { CheckCircle2, CircleAlert, LoaderCircle, Send } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useActionState, useEffect, useRef, useState, type FormEvent } from "react";
+import { useActionState, useEffect, useRef, useState, useTransition, type FormEvent } from "react";
 
 import { sendContact } from "@/app/contact/actions";
 import { Button } from "@/components/ui/button";
@@ -19,20 +18,26 @@ const initialState: ContactState = { status: "idle" };
 
 export function ContactForm({ email }: { email: string }) {
   const t = useTranslations("Contact");
-  const [state, formAction, pending] = useActionState(sendContact, initialState);
+  // The form also works without scripts. With them, handleSubmit takes over so that a lost connection becomes a message here.
+  const [posted, formAction] = useActionState(sendContact, initialState);
+  const [answer, setAnswer] = useState<ContactState>();
+  const [pending, startTransition] = useTransition();
+  const state = answer ?? posted;
   // Client-side errors give instant feedback; the server re-validates everything.
   const [clientErrors, setClientErrors] = useState<ContactState["fieldErrors"]>();
+  const formRef = useRef<HTMLFormElement>(null);
   const statusRef = useRef<HTMLDivElement>(null);
 
   const fieldErrors = clientErrors ?? state.fieldErrors ?? {};
   const values = state.status === "error" ? state.values : undefined;
 
   useEffect(() => {
-    // React resets the form after the action; defaultValue restores input after a server error.
+    if (state.status === "success") formRef.current?.reset();
     if (state.status !== "idle") statusRef.current?.focus();
   }, [state]);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
     const data = new FormData(event.currentTarget);
     const errors = validateContact(
       normalizeContact({
@@ -42,13 +47,15 @@ export function ContactForm({ email }: { email: string }) {
       }),
     );
     if (Object.keys(errors).length > 0) {
-      event.preventDefault();
       setClientErrors(errors);
       const first = (["name", "email", "message"] as const).find((field) => errors[field]);
       if (first) event.currentTarget.querySelector<HTMLElement>(`#contact-${first}`)?.focus();
       return;
     }
     setClientErrors(undefined);
+    startTransition(async () => {
+      setAnswer(await sendContact(state, data).catch((): ContactState => ({ status: "error", code: "failed" })));
+    });
   }
 
   function clearError(field: ContactField) {
@@ -59,11 +66,12 @@ export function ContactForm({ email }: { email: string }) {
 
   return (
     <form
+      ref={formRef}
       action={formAction}
       onSubmit={handleSubmit}
       noValidate
       aria-busy={pending}
-      className="space-y-5"
+      className="space-y-7"
     >
       <Field
         field="name"
@@ -77,7 +85,6 @@ export function ContactForm({ email }: { email: string }) {
             type="text"
             autoComplete="name"
             maxLength={CONTACT_LIMITS.name}
-            placeholder={t("namePlaceholder")}
             defaultValue={values?.name}
           />
         )}
@@ -96,7 +103,6 @@ export function ContactForm({ email }: { email: string }) {
             autoComplete="email"
             spellCheck={false}
             maxLength={CONTACT_LIMITS.email}
-            placeholder={t("emailPlaceholder")}
             defaultValue={values?.email}
           />
         )}
@@ -110,11 +116,10 @@ export function ContactForm({ email }: { email: string }) {
         {(props) => (
           <textarea
             {...props}
-            rows={6}
+            rows={4}
             maxLength={CONTACT_LIMITS.messageMax}
-            placeholder={t("messagePlaceholder")}
             defaultValue={values?.message}
-            className={cn(props.className, "min-h-36 resize-y")}
+            className={cn(props.className, "min-h-32 resize-y")}
           />
         )}
       </Field>
@@ -125,23 +130,13 @@ export function ContactForm({ email }: { email: string }) {
         <input id="contact-company" name="company" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <div className="flex flex-col gap-4 pt-1 sm:flex-row sm:items-center">
-        <Button
-          type="submit"
-          size="lg"
-          disabled={pending}
-          className="h-11 rounded-md px-5 sm:min-w-44"
-        >
-          {pending ? (
-            <LoaderCircle aria-hidden="true" className="animate-spin" />
-          ) : (
-            <Send aria-hidden="true" />
-          )}
+      <div className="flex flex-wrap items-center gap-x-7 gap-y-3 pt-1">
+        <Button type="submit" size="lg" disabled={pending} className="h-12 min-w-40 cursor-pointer rounded-lg px-6 text-base">
           {pending ? t("sending") : t("send")}
         </Button>
         <a
           href={`mailto:${email}`}
-          className="inline-flex min-h-11 items-center text-sm text-muted-foreground underline-offset-4 transition-colors duration-200 hover:text-phosphor hover:underline"
+          className="link-line inline-flex min-h-11 items-center text-[0.9375rem] text-muted-foreground"
         >
           {t("orEmail")}
         </a>
@@ -155,16 +150,10 @@ export function ContactForm({ email }: { email: string }) {
         className="outline-none"
       >
         {showStatus && state.status === "success" ? (
-          <p className="flex items-start gap-2.5 rounded-lg border border-phosphor/40 bg-phosphor/10 px-4 py-3 text-sm text-foreground">
-            <CheckCircle2 aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-phosphor" />
-            {t("success")}
-          </p>
+          <p className="leading-relaxed">{t("success")}</p>
         ) : null}
         {showStatus && state.status === "error" ? (
-          <p className="flex items-start gap-2.5 rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-foreground">
-            <CircleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-destructive" />
-            {t(`errors.${state.code ?? "failed"}`)}
-          </p>
+          <p className="leading-relaxed text-destructive">{t(`errors.${state.code ?? "failed"}`)}</p>
         ) : null}
       </div>
     </form>
@@ -198,8 +187,8 @@ function Field({
   const errorId = `${id}-error`;
 
   return (
-    <div className="space-y-2">
-      <label htmlFor={id} className="block text-sm font-medium text-foreground">
+    <div>
+      <label htmlFor={id} className="block text-[0.9375rem] text-muted-foreground">
         {label}
       </label>
       {children({
@@ -210,13 +199,12 @@ function Field({
         "aria-describedby": error ? errorId : undefined,
         onInput,
         className: cn(
-          "block w-full rounded-md border bg-background/70 px-3.5 py-2.5 text-base text-foreground transition-[border-color,box-shadow] duration-200 placeholder:text-muted-foreground focus-visible:border-phosphor focus-visible:ring-3 focus-visible:ring-phosphor/20 focus-visible:outline-none sm:text-sm",
+          "mt-1 block w-full border-b bg-transparent py-2.5 text-lg transition-[border-color,box-shadow] duration-200 focus-visible:border-celestial focus-visible:shadow-[0_1px_0_0_var(--celestial)] focus-visible:outline-none",
           error ? "border-destructive" : "border-input",
         ),
       })}
       {error ? (
-        <p id={errorId} className="flex items-center gap-1.5 text-sm text-destructive">
-          <CircleAlert aria-hidden="true" className="size-3.5 shrink-0" />
+        <p id={errorId} className="mt-2 text-[0.9375rem] text-destructive">
           {error}
         </p>
       ) : null}

@@ -1,12 +1,74 @@
 [
   {
+    "slug": "rustgres",
+    "title": "Rustgres",
+    "kind": "Cliente PostgreSQL",
+    "summary": "Um espaço de trabalho leve para PostgreSQL, no browser: servidor em Rust e interface em Svelte numa única imagem Docker de 4 MB.",
+    "year": 2026,
+    "tags": [
+      "Rust",
+      "Axum",
+      "Svelte 5",
+      "TypeScript",
+      "PostgreSQL",
+      "SQLite",
+      "Docker"
+    ],
+    "links": {
+      "repo": "https://github.com/ricardojvsoares/Rustgres",
+      "live": "https://ricardojvsoares.github.io/Rustgres/"
+    },
+    "highlights": [
+      "Percorre um milhão de linhas com cerca de 7 MB de memória no servidor",
+      "Mostra em SQL as alterações feitas na grelha antes de as aplicar numa única transação",
+      "Sugere tabelas, colunas e funções, formata SQL e mostra planos de execução",
+      "Interrompe uma instrução no próprio Postgres e pede confirmação antes das arriscadas, como DROP ou DELETE sem WHERE",
+      "Desenha diagramas de esquemas e guarda um histórico pesquisável com estatísticas das consultas",
+      "Usa-se inteiramente a partir do teclado, não envia telemetria e cifra as palavras-passe guardadas das bases de dados"
+    ],
+    "body": "Queria uma ferramenta para Postgres que abrisse de imediato e não atrapalhasse; o DBeaver e o pgAdmin pareciam-me pesados e lentos. O Rustgres corre a partir de uma única imagem Docker, com o servidor e a interface: basta um contentor e um browser.\n\nCada consulta torna-se um cursor dentro do Postgres e o servidor pede apenas as linhas que estão no ecrã. É por isso que se percorre um resultado de 1 000 000 de linhas sem encher a memória. As edições têm o mesmo cuidado: as alterações na grelha são reunidas, convertidas em SQL para rever e aplicadas numa única transação, em que cada instrução tem de afetar exatamente uma linha.\n\nO tamanho e a velocidade são funcionalidades com testes próprios. Um script mede a imagem comprimida (4,1 MB), o tempo até estar pronta (0,16 s), o primeiro carregamento da página (278 KB) e a memória usada, e a CI falha quando um destes valores passa o limite. O servidor é testado com Postgres 15 e 19, e a interface com Vitest e num browser real, incluindo verificações de acessibilidade.",
+    "architecture": [
+      {
+        "label": "HTTP",
+        "detail": "Rotas Axum, login e cabeçalhos. A interface vai embutida no mesmo binário."
+      },
+      {
+        "label": "SQL",
+        "detail": "Divide um script em instruções, classifica cada uma e oculta as palavras-passe."
+      },
+      {
+        "label": "Postgres",
+        "detail": "Uma ligação por separador através de tokio-postgres: cursores, edições, planos de execução e exportação para CSV ou JSON."
+      },
+      {
+        "label": "Armazenamento",
+        "detail": "SQLite para ligações, separadores, histórico e consultas guardadas, com as palavras-passe das bases de dados cifradas."
+      },
+      {
+        "label": "Interface",
+        "detail": "Svelte 5 e TypeScript, com CodeMirror como editor e uma grelha que desenha apenas as células visíveis."
+      },
+      {
+        "label": "Limites",
+        "detail": "Um script mede o tamanho, o arranque, o primeiro carregamento e a memória. O GitHub Actions falha acima dos limites."
+      }
+    ]
+  },
+  {
     "slug": "distributed-dotnet-backend",
     "title": "Backend .NET distribuído",
     "kind": "Plataforma de backend",
-    "summary": "Uma base de backend em .NET 10 com API, workers em segundo plano, message broker, cache, armazenamento de objetos e telemetria, tudo arrancado a partir de um único ficheiro Docker Compose.",
+    "summary": "Base de backend em .NET 10 com API, workers em segundo plano, mensagens, cache, armazenamento e observabilidade.",
     "year": 2026,
-    "tags": [".NET 10", "PostgreSQL", "RabbitMQ", "Redis", "Docker"],
-    "featured": true,
+    "tags": [
+      ".NET 10",
+      "PostgreSQL",
+      "RabbitMQ",
+      "Redis",
+      "Docker",
+      "Dapper",
+      "Wolverine"
+    ],
     "links": {
       "repo": "https://github.com/ricardojvsoares/TemplateBackendDotNet"
     },
@@ -16,7 +78,8 @@
       "Ficheiros carregados processados de forma assíncrona por um worker dedicado, através do RabbitMQ",
       "Tarefas recorrentes (cron) executadas por um serviço de agendamento separado",
       "Cache e limitação de pedidos (rate limiting) suportadas por Redis",
-      "Traces e logs OpenTelemetry exportados para o dashboard do Aspire"
+      "Traces e logs OpenTelemetry exportados para o dashboard do Aspire",
+      "Testes xUnit, com a API testada em PostgreSQL, RabbitMQ e Redis reais através de Testcontainers"
     ],
     "body": "É o ponto de partida que uso para serviços de backend que precisam de mais do que um único processo de API. A Web API publica trabalho no RabbitMQ, um worker FileProcessor consome-o e um worker Scheduler executa tarefas recorrentes, como a limpeza de refresh tokens expirados.\n\nA solução segue Clean Architecture, com projetos Domain, Application, Infrastructure, Persistence e Web API cujas dependências apontam para o centro. Os endpoints estão agrupados em módulos Carter, os comandos são tratados através do Wolverine e as falhas circulam como resultados ErrorOr em vez de exceções. O acesso a dados usa Dapper sobre Npgsql e as migrações são aplicadas pelo DbUp num contentor próprio.\n\nÀ volta do código está a parte operacional: Redis para cache e limitação de pedidos, MinIO para armazenamento compatível com S3, envio de emails através do Resend, logging estruturado com Serilog e OpenTelemetry ligado ao dashboard do Aspire. Um único docker-compose.yml arranca toda a stack e um hook de pre-commit corre os testes da camada de aplicação.",
     "architecture": [
@@ -52,12 +115,19 @@
   },
   {
     "slug": "dotnet-web-api",
-    "title": "Web API .NET com autorização por permissões",
+    "title": "Template de Web API",
     "kind": "API REST",
-    "summary": "Uma API REST em .NET 10 com autorização JWT baseada em permissões, rotação de refresh tokens e uma separação entre migrações EF Core e consultas Dapper em tempo de execução.",
+    "summary": "API REST em .NET 10 com autenticação JWT baseada em permissões, rotação de refresh tokens e separação entre migrações EF Core e consultas Dapper em tempo de execução.",
     "year": 2026,
-    "tags": [".NET 10", "PostgreSQL", "EF Core", "Dapper", "Docker"],
-    "featured": true,
+    "tags": [
+      ".NET 10",
+      "PostgreSQL",
+      "EF Core",
+      "Dapper",
+      "Docker",
+      "Carter",
+      "Wolverine"
+    ],
     "links": {
       "repo": "https://github.com/ricardojvsoares/WebApi.Template"
     },
@@ -97,10 +167,15 @@
     "slug": "nextjs-auth-dashboard",
     "title": "Dashboard Next.js com autenticação",
     "kind": "Aplicação front-end",
-    "summary": "Uma base de dashboard em Next.js 16 com autenticação do lado do servidor contra uma API REST: login através de uma server action, sessões em cookies httpOnly com renovação de tokens e uma estrutura pronta para novas páginas.",
+    "summary": "Dashboard em Next.js com autenticação do lado do servidor, sessões em cookies seguros e renovação automática de tokens.",
     "year": 2026,
-    "tags": ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS", "Zod"],
-    "featured": true,
+    "tags": [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS",
+      "Zod"
+    ],
     "links": {
       "repo": "https://github.com/ricardojvsoares/nextjs-template"
     },

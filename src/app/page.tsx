@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 
-import { AboutTeaser } from "@/components/home/about-teaser";
-import { Hero } from "@/components/home/hero";
-import { SelectedWork } from "@/components/home/selected-work";
-import { getFeaturedProjects, getProfile, getSocials } from "@/lib/content";
+import { About } from "@/components/journey/about";
+import { Experience } from "@/components/journey/experience";
+import { Origin } from "@/components/journey/origin";
+import { Projects } from "@/components/journey/projects";
+import { Technologies } from "@/components/journey/technologies";
+import { getProfile, getProjects } from "@/lib/content";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -11,14 +13,19 @@ export const metadata: Metadata = {
 
 export default async function HomePage() {
   const profile = await getProfile();
-  const featured = await getFeaturedProjects();
-  const github = (await getSocials()).find((social) => social.id === "github");
+  const projects = await getProjects();
+  const places = Object.fromEntries([
+    ...projects.map((project) => [project.slug, project.title]),
+    ...profile.experience.map((job) => [job.id, job.organisation]),
+  ]);
 
   return (
     <>
-      <Hero profile={profile} githubUrl={github?.href} />
-      <SelectedWork projects={featured} />
-      <AboutTeaser profile={profile} />
+      <Origin profile={profile} />
+      <Projects projects={projects} />
+      <Experience profile={profile} />
+      <Technologies places={places} />
+      <About about={profile.about} />
     </>
   );
 }

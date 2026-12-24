@@ -1,10 +1,8 @@
 import { getLocale } from "next-intl/server";
 
-import enNav from "@/data/en-EN/nav.json";
 import enProfile from "@/data/en-EN/profile.json";
 import enProjects from "@/data/en-EN/projects.json";
 import enSocials from "@/data/en-EN/socials.json";
-import ptNav from "@/data/pt-PT/nav.json";
 import ptProfile from "@/data/pt-PT/profile.json";
 import ptProjects from "@/data/pt-PT/projects.json";
 import ptSocials from "@/data/pt-PT/socials.json";
@@ -12,13 +10,8 @@ import { defaultLocale, type Locale, resolveLocale } from "@/i18n/config";
 
 export type Profile = typeof enProfile;
 
-export type NavItem = {
-  label: string;
-  href: string;
-};
-
 export type SocialLink = {
-  id: string;
+  id: "github" | "linkedin" | "email";
   label: string;
   href: string;
   external: boolean;
@@ -39,25 +32,23 @@ export type Project = {
   title: string;
   kind: string;
   summary: string;
-  year: number;
   tags: string[];
-  featured: boolean;
   links: ProjectLinks;
-  highlights: string[];
-  body: string;
+  /** A project with a body has its own page. */
+  body?: string;
+  year?: number;
+  highlights?: string[];
   architecture?: ArchitectureLayer[];
 };
 
 const catalog = {
   "en-EN": {
     profile: enProfile,
-    nav: enNav as NavItem[],
     projects: enProjects as Project[],
     socials: enSocials as SocialLink[],
   },
   "pt-PT": {
     profile: ptProfile,
-    nav: ptNav as NavItem[],
     projects: ptProjects as Project[],
     socials: ptSocials as SocialLink[],
   },
@@ -73,24 +64,16 @@ export async function getProfile(locale?: Locale): Promise<Profile> {
   return catalog[resolved].profile;
 }
 
-export async function getNav(locale?: Locale): Promise<NavItem[]> {
+export async function getSocial(id: SocialLink["id"], locale?: Locale): Promise<SocialLink> {
   const resolved = await localeOr(locale);
-  return catalog[resolved].nav;
-}
-
-export async function getSocials(locale?: Locale): Promise<SocialLink[]> {
-  const resolved = await localeOr(locale);
-  return catalog[resolved].socials;
+  const social = catalog[resolved].socials.find((link) => link.id === id);
+  if (!social) throw new Error(`Missing social link "${id}" in socials.json`);
+  return social;
 }
 
 export async function getProjects(locale?: Locale): Promise<Project[]> {
   const resolved = await localeOr(locale);
-  return [...catalog[resolved].projects].sort((a, b) => b.year - a.year);
-}
-
-export async function getFeaturedProjects(locale?: Locale): Promise<Project[]> {
-  const projects = await getProjects(locale);
-  return projects.filter((project) => project.featured);
+  return catalog[resolved].projects;
 }
 
 export async function getProjectBySlug(
@@ -98,9 +81,9 @@ export async function getProjectBySlug(
   locale?: Locale,
 ): Promise<Project | undefined> {
   const projects = await getProjects(locale);
-  return projects.find((project) => project.slug === slug);
+  return projects.find((project) => project.slug === slug && project.body);
 }
 
 export function getProjectSlugs(): string[] {
-  return catalog[defaultLocale].projects.map((project) => project.slug);
+  return catalog[defaultLocale].projects.filter((project) => project.body).map((project) => project.slug);
 }
